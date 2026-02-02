@@ -15,5 +15,5 @@ export default async function AdminUsersPage() {
     const users = await getUsers()
     const ranks = await getRanks()
 
-    return <UserManagement users={users} ranks={ranks} />
+    return <UserManagement users={users} ranks={ranks} currentUser={session?.user} />
 }

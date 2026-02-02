@@ -44,7 +44,7 @@ export default function ReportView({ report: initialReport, isReview = false }: 
 
     const isAuthor = session?.user?.id === report.authorId
     const canEdit = isAuthor && (report.status === "DRAFT")
-    const canReview = (session?.user?.rank?.systemRole === "ADMIN" || session?.user?.rank?.systemRole === "ROOT") && report.status === "SUBMITTED"
+    const canReview = (session?.user?.rank?.systemRole === "ADMIN" || session?.user?.rank?.systemRole === "ROOT" || session?.user?.rank?.systemRole === "MODERATOR") && report.status === "SUBMITTED"
 
     const usedColors = Array.from(new Set(report.map.markers.map((m: any) => m.color))) as MarkerColor[]
 

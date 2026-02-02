@@ -680,6 +680,19 @@ export const en = {
             loading: "Loading Registry...",
             no_substances: "No substances defined. Add one to get started.",
             delete_confirm: "Are you sure you want to delete this substance?"
+        },
+        ranks: {
+            title: "Rank Hierarchy",
+            create: "Establish New Rank",
+            name: "Rank Designation",
+            role: "System Clearance",
+            order: "Hierarchy Order (100 = High, 0 = Low)",
+            actions: "Protocol",
+            delete_confirm: "Delete this rank? This may affect assigned officers.",
+            placeholder_name: "e.g. Sergeant I",
+            save: "Save Protocol",
+            cancel: "Abort",
+            processing: "Processing..."
         }
     }
 }
@@ -1357,6 +1370,19 @@ export const pl = {
             loading: "Ładowanie Rejestru...",
             no_substances: "Brak zdefiniowanych substancji. Dodaj nową, aby rozpocząć.",
             delete_confirm: "Czy na pewno chcesz usunąć tę substancję?"
+        },
+        ranks: {
+            title: "Hierarchia Stopni",
+            create: "Ustanów Nowy Stopień",
+            name: "Oznaczenie Stopnia",
+            role: "Uprawnienia Systemowe",
+            order: "Rząd Hierarchii (100 = Wysoki, 0 = Niski)",
+            actions: "Protokół",
+            delete_confirm: "Usunąć ten stopień? Może to wpłynąć na przypisanych funkcjonariuszy.",
+            placeholder_name: "np. Sierżant I",
+            save: "Zapisz Protokół",
+            cancel: "Przerwij",
+            processing: "Przetwarzanie..."
         }
     }
 }

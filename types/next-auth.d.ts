@@ -10,6 +10,8 @@ declare module "next-auth" {
                 name: string
                 systemRole: string
             }
+            isRoot: boolean
+            customSystemRole?: string | null
         } & DefaultSession["user"]
     }
 
@@ -21,6 +23,8 @@ declare module "next-auth" {
             name: string
             systemRole: string
         }
+        isRoot: boolean
+        customSystemRole?: string | null
     }
 }
 
@@ -33,5 +37,7 @@ declare module "next-auth/jwt" {
             name: string
             systemRole: string
         }
+        isRoot: boolean
+        customSystemRole?: string | null
     }
 }

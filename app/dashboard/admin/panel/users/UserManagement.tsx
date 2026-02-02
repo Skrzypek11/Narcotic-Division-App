@@ -2,11 +2,17 @@
 
 import { useState } from "react"
 import { createUser, updateOfficerProfile } from "@/app/actions/user"
-import { UserPlus, X, Shield, Activity, Users, Search, Filter, ArrowLeft, Edit, Save } from "lucide-react"
+import { UserPlus, X, Shield, Activity, Users, Search, Filter, ArrowLeft, Edit, Save, Lock, AlertTriangle } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useTranslation } from "@/lib/i18n"
 
-export default function UserManagement({ users, ranks }: { users: any[], ranks: any[] }) {
+interface UserManagementProps {
+    users: any[]
+    ranks: any[]
+    currentUser: any // We'll strict type this later if needed, but 'any' avoids conflicts for now
+}
+
+export default function UserManagement({ users, ranks, currentUser }: UserManagementProps) {
     const { dict } = useTranslation()
     const [showForm, setShowForm] = useState(false)
     const [loading, setLoading] = useState(false)
@@ -21,6 +27,9 @@ export default function UserManagement({ users, ranks }: { users: any[], ranks: 
 
         const data: any = {}
         formData.forEach((value, key) => data[key] = value)
+
+        // Handle checkbox explicitly
+        data.isRoot = formData.get('isRoot') === 'on'
 
         const res = await updateOfficerProfile(editingUser.id, data)
         setLoading(false)
@@ -215,6 +224,52 @@ export default function UserManagement({ users, ranks }: { users: any[], ranks: 
                                             <option value="Suspended">Suspended</option>
                                         </select>
                                     </div>
+
+                                    {/* Permission Overrides - ROOT ONLY */}
+                                    {currentUser?.isRoot && (
+                                        <div className="col-span-full border-t border-dashed border-border pt-6 mt-2">
+                                            <div className="flex items-center gap-2 mb-6">
+                                                <Shield size={16} className="text-amber-500" />
+                                                <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-amber-500">Root Override Controls</h3>
+                                            </div>
+
+                                            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                                <div className="space-y-2 group bg-amber-500/5 p-4 rounded border border-amber-500/20">
+                                                    <label className="text-[10px] font-black uppercase tracking-widest text-amber-500/80 pl-1">Root Access</label>
+                                                    <div className="flex items-center gap-3">
+                                                        <input
+                                                            type="checkbox"
+                                                            name="isRoot"
+                                                            defaultChecked={editingUser.isRoot}
+                                                            className="w-5 h-5 accent-amber-500 text-amber-500 rounded focus:ring-amber-500"
+                                                        />
+                                                        <span className="text-xs font-medium text-muted-foreground">Grant Full Root Privileges</span>
+                                                    </div>
+                                                    <p className="text-[9px] text-muted-foreground/60 mt-2">
+                                                        WARNING: Grants full system control. Only for verified command staff.
+                                                    </p>
+                                                </div>
+
+                                                <div className="space-y-2 group bg-blue-500/5 p-4 rounded border border-blue-500/20">
+                                                    <label className="text-[10px] font-black uppercase tracking-widest text-blue-500/80 pl-1">Role Override</label>
+                                                    <select
+                                                        name="customSystemRole"
+                                                        defaultValue={editingUser.customSystemRole || ""}
+                                                        className="w-full bg-card border border-border rounded px-4 py-2 text-small font-bold text-foreground focus:outline-none focus:border-blue-500 transition-all appearance-none cursor-pointer uppercase tracking-tight"
+                                                    >
+                                                        <option value="">No Override (Inherit Rank)</option>
+                                                        <option value="GUEST">Guest</option>
+                                                        <option value="MEMBER">Member</option>
+                                                        <option value="ADMIN">Admin</option>
+                                                        <option value="ROOT">Root (Role Only)</option>
+                                                    </select>
+                                                    <p className="text-[9px] text-muted-foreground/60 mt-2">
+                                                        Overrides the system role provided by the rank.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    )}
                                 </div>
                             </form>
                         </div>
@@ -278,12 +333,25 @@ export default function UserManagement({ users, ranks }: { users: any[], ranks: 
                                         <span className="text-[11px] font-black uppercase tracking-widest text-foreground/80">{user.rank.name}</span>
                                     </td>
                                     <td className="data-table-td">
-                                        <span className={`status-badge ${user.rank.systemRole === "ROOT" || user.rank.systemRole === "ADMIN"
-                                            ? "status-badge-approved"
-                                            : "status-badge-draft"
-                                            }`}>
-                                            {user.rank.systemRole}
-                                        </span>
+                                        <div className="flex flex-col gap-1">
+                                            <span className={`status-badge ${user.rank.systemRole === "ROOT" || user.rank.systemRole === "ADMIN"
+                                                ? "status-badge-approved"
+                                                : "status-badge-draft"
+                                                }`}>
+                                                {user.rank.systemRole}
+                                            </span>
+                                            {/* Overrides visualization */}
+                                            {user.isRoot && (
+                                                <span className="flex items-center gap-1 text-[9px] font-black text-amber-500 uppercase tracking-tight">
+                                                    <Lock size={8} /> ROOT ACCESS
+                                                </span>
+                                            )}
+                                            {user.customSystemRole && !user.isRoot && (
+                                                <span className="flex items-center gap-1 text-[9px] font-bold text-blue-400 uppercase tracking-tight">
+                                                    <AlertTriangle size={8} /> OVERRIDE: {user.customSystemRole}
+                                                </span>
+                                            )}
+                                        </div>
                                     </td>
                                     <td className="data-table-td">
                                         <div className="flex flex-col gap-0.5">

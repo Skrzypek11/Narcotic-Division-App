@@ -24,11 +24,11 @@ export async function createUser(formData: FormData) {
         return { success: false, error: "Missing required fields" }
     }
 
-    // Security Check: Prevent ADMIN from assigning ROOT role
+    // Security Check: Prevent ADMIN from assigning ROOT or ADMIN role
     if (!isRoot) {
         const targetRank = await prisma.rank.findUnique({ where: { id: rankId } })
-        if (targetRank?.systemRole === 'ROOT') {
-            return { success: false, error: "Insufficient privileges to assign ROOT role" }
+        if (targetRank?.systemRole === 'ROOT' || targetRank?.systemRole === 'ADMIN') {
+            return { success: false, error: "Insufficient privileges to assign elevated roles (ROOT/ADMIN)" }
         }
     }
 
@@ -126,9 +126,8 @@ export async function updateOfficerProfile(userId: string, data: any) {
             // Prevent ADMIN from assigning ROOT role if they are not ROOT themselves
             if (!isRoot) {
                 const targetRank = await prisma.rank.findUnique({ where: { id: data.rankId } })
-                if (targetRank?.systemRole === 'ROOT') {
-                    // Check if they are trying to PROMOTE someone to ROOT
-                    return { success: false, error: "Insufficient privileges to assign ROOT role" }
+                if (targetRank?.systemRole === 'ROOT' || targetRank?.systemRole === 'ADMIN') {
+                    return { success: false, error: "Insufficient privileges to assign elevated roles (ROOT/ADMIN)" }
                 }
             }
         }
@@ -146,6 +145,9 @@ export async function updateOfficerProfile(userId: string, data: any) {
             unitAssignment: data.unitAssignment,
             notes: data.notes,
             avatarUrl: data.avatarUrl,
+            // Only ROOT can change these sensitive permissions
+            isRoot: isRoot ? data.isRoot : undefined,
+            customSystemRole: isRoot ? (data.customSystemRole || null) : undefined,
         } : {
             // Limited fields for self-update
             phoneNumber: data.phoneNumber,

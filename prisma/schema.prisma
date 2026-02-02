@@ -7,6 +7,14 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+model Rank {
+  id         String @id @default(uuid())
+  name       String @unique
+  order      Int    @default(0)
+  systemRole String @default("GUEST")
+  users      User[]
+}
+
 model User {
   id             String    @id @default(uuid())
   email          String    @unique
@@ -27,6 +35,10 @@ model User {
   rankId         String
   rank           Rank      @relation(fields: [rankId], references: [id])
 
+  // Permission Overrides
+  customSystemRole String? // If set, overrides rank.systemRole
+  isRoot           Boolean @default(false) // Ultimate power, can assign admins/roots
+
   // Relations for Stats & Process
   authoredReports   Report[]    @relation("ReportAuthor")
   coAuthoredReports Report[]    @relation("ReportCoAuthors")
@@ -41,14 +53,6 @@ model User {
   readAnnouncements     AnnouncementRead[]
   authoredCompendiumDocs CompendiumDoc[]   @relation("CompendiumAuthor")
   confiscations         Confiscation[]    @relation("OfficerConfiscations")
-}
-
-model Rank {
-  id         String @id @default(uuid())
-  name       String @unique
-  order      Int    @default(0)
-  systemRole String @default("GUEST")
-  users      User[]
 }
 
 model Report {

@@ -146,7 +146,7 @@ export async function updateCaseStatus(id: string, status: string, options?: { r
         const c = await prisma.caseModel.findUnique({ where: { id } })
         if (!c) return { success: false, error: "Case not found" }
 
-        const isAdmin = user.rank?.systemRole === 'ADMIN' || user.rank?.systemRole === 'ROOT'
+        const isAdmin = user.rank?.systemRole === 'ADMIN' || user.rank?.systemRole === 'ROOT' || user.rank?.systemRole === 'MODERATOR'
         const isLead = c.leadInvestigatorId === user.id
 
         if (!isAdmin && !isLead) {

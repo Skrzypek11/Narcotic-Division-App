@@ -235,7 +235,7 @@ export async function reviewReport(id: string, action: 'approve' | 'reject', rej
     const user = await getServerUser()
     if (!user) return { success: false, error: "Unauthorized" }
 
-    const isAdmin = user.rank?.systemRole === 'ADMIN' || user.rank?.systemRole === 'ROOT'
+    const isAdmin = user.rank?.systemRole === 'ADMIN' || user.rank?.systemRole === 'ROOT' || user.rank?.systemRole === 'MODERATOR'
     if (!isAdmin) return { success: false, error: "Administrative privileges required" }
 
     try {

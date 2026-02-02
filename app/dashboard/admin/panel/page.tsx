@@ -38,12 +38,12 @@ export default function RegistriesHubPage() {
         {
             title: dict.admin_panel.hub.ranks,
             description: dict.admin_panel.hub.ranks_desc,
-            href: "#", // Placeholder
+            href: "/dashboard/admin/panel/ranks",
             icon: Shield,
             color: "text-amber-500",
             bg: "bg-amber-500/10",
             border: "border-amber-500/20",
-            disabled: true
+            disabled: false
         }
     ]
 

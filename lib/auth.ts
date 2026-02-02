@@ -25,16 +25,20 @@ export const authOptions: NextAuthOptions = {
 
                 if (!isValid) return null
 
+                const effectiveRole = user.isRoot ? 'ROOT' : (user.customSystemRole || user.rank.systemRole)
+
                 return {
                     id: user.id,
                     name: user.rpName,
                     email: user.email,
                     image: user.avatarUrl,
                     badgeNumber: user.badgeNumber,
+                    isRoot: user.isRoot,
+                    customSystemRole: user.customSystemRole,
                     rank: {
                         id: user.rank.id,
                         name: user.rank.name,
-                        systemRole: user.rank.systemRole
+                        systemRole: effectiveRole
                     }
                 }
             }
@@ -50,6 +54,8 @@ export const authOptions: NextAuthOptions = {
                 token.id = user.id
                 token.badgeNumber = user.badgeNumber
                 token.rank = user.rank
+                token.isRoot = user.isRoot
+                token.customSystemRole = user.customSystemRole
             }
             return token
         },
@@ -58,6 +64,8 @@ export const authOptions: NextAuthOptions = {
                 session.user.id = token.id
                 session.user.badgeNumber = token.badgeNumber
                 session.user.rank = token.rank
+                session.user.isRoot = token.isRoot ?? false
+                session.user.customSystemRole = token.customSystemRole
             }
             return session
         }
