@@ -134,7 +134,7 @@ export default function KompendiumPage() {
                                 <div className="p-6 border-b border-border bg-muted/30 flex items-center justify-between shadow-sm">
                                     <div className="flex items-center gap-3">
                                         <BookOpen size={18} className="text-primary" />
-                                        <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-foreground italic">{dict.kompendium.available_intel}</h3>
+                                        <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-foreground italic">{dict.kompendium.available_intelligence}</h3>
                                     </div>
                                     <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">{filteredDocs.length} {dict.kompendium.entries_found}</span>
                                 </div>

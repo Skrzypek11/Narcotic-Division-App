@@ -7,6 +7,8 @@ export const en = {
         cancel: "Cancel",
         actions: "Actions",
         confirm: "Confirm",
+        unknown: "Unknown",
+        no_results: "No results"
     },
     auth: {
         title: "Narcotic Division",
@@ -480,6 +482,7 @@ export const en = {
         register_intel: "Register Intel",
         available_intelligence: "Available Intelligence",
         entries_found: "Entries found",
+        delete: "Delete Protocol",
         no_docs: "No documents found in registry",
         search: "Search protocols...",
         toc: "Table of Contents",
@@ -948,7 +951,13 @@ export const pl = {
             field_description: "Opis Narracyjny",
             field_url: "Adres URL Hosta Kryminalistycznego",
             source_types: {
-                // ... same as en
+                bodycam: "Kamera Nasobna",
+                dashcam: "Wideorejestrator",
+                surveillance: "Monitoring",
+                civilian: "Nagranie Cywilne",
+                undercover: "Nagranie Operacyjne",
+                drone: "Dron",
+                other: "Inne"
             },
             capture_mode: {
                 internal: "Funkcjonariusz Wewnętrzny",
@@ -1115,6 +1124,7 @@ export const pl = {
         title: "Terminal Ogłoszeń",
         subtitle: "Oficjalne Komunikaty Operacyjne",
         create: "Nowe ogłoszenie",
+        create_modal: "Publikuj Dane Operacyjne",
         no_announcements: "Nie znaleziono ogłoszeń w biuletynie",
         filter: {
             all: "WSZYSTKIE",
@@ -1132,8 +1142,11 @@ export const pl = {
         },
         form: {
             title: "Tytuł",
+            title_placeholder: "KRYPTONIM_OPERACJI / TYTUŁ_DANYCH",
             body: "Treść",
+            body_placeholder: "Wpisz tutaj treść danych operacyjnych...",
             priority: "Priorytet",
+            assigned: "PRZYPISANO",
             pinned: "Przypnij na górze",
             publish: "Publikuj",
             save_draft: "Zapisz jako szkic"
@@ -1167,7 +1180,7 @@ export const pl = {
         subtitle: "Baza Wiedzy i Protokoły Operacyjne",
         library_index: "Indeks Biblioteki",
         all_records: "Wszystkie Wpisy",
-        available_intel: "Dostępne Dane",
+        available_intelligence: "Dostępne Dane",
         entries_found: "Znaleziono",
         delete: "Usuń Protokół",
         no_docs: "Nie znaleziono dokumentów w rejestrze",
@@ -1177,6 +1190,7 @@ export const pl = {
         date: "Data",
         tags: "Tagi",
         create: "Rejestracja",
+        register_intel: "Zarejestruj Dane",
         back_to_library: "Powrót do Biblioteki",
         delete_confirm: "Czy na pewno usunąć ten dokument?"
     },
