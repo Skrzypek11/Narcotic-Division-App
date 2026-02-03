@@ -1,60 +1,84 @@
 "use client"
 
-import React, { useEffect, useState } from "react"
-import { createPortal } from "react-dom"
+import { useEffect, useState } from "react"
 import { X } from "lucide-react"
+import { createPortal } from "react-dom"
 
 interface ModalProps {
     isOpen: boolean
     onClose: () => void
     title: string
     children: React.ReactNode
-    footer?: React.ReactNode
+    size?: "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "5xl" | "full"
 }
 
-export function Modal({ isOpen, onClose, title, children, footer }: ModalProps) {
+export function Modal({ isOpen, onClose, title, children, size = "md" }: ModalProps) {
     const [mounted, setMounted] = useState(false)
 
     useEffect(() => {
         setMounted(true)
+    }, [])
+
+    useEffect(() => {
         if (isOpen) {
-            document.body.style.overflow = 'hidden'
+            document.body.style.overflow = "hidden"
         } else {
-            document.body.style.overflow = 'unset'
+            document.body.style.overflow = "unset"
         }
-        return () => { document.body.style.overflow = 'unset' }
+        return () => {
+            document.body.style.overflow = "unset"
+        }
     }, [isOpen])
 
-    if (!mounted || !isOpen) return null
+    if (!mounted) return null
+    if (!isOpen) return null
 
-    return createPortal(
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+    const sizeClasses = {
+        sm: "max-w-sm",
+        md: "max-w-md",
+        lg: "max-w-lg",
+        xl: "max-w-xl",
+        "2xl": "max-w-2xl",
+        "3xl": "max-w-3xl",
+        "4xl": "max-w-4xl",
+        "5xl": "max-w-5xl",
+        full: "max-w-full m-4"
+    }
+
+    const modalContent = (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
             {/* Backdrop */}
             <div
-                className="absolute inset-0 bg-black/80 backdrop-blur-sm animate-fade-in"
+                className="absolute inset-0 bg-background/80 backdrop-blur-sm transition-opacity animate-in fade-in duration-200"
                 onClick={onClose}
             />
 
-            {/* Content */}
-            <div className="relative z-50 w-full max-w-lg bg-card border border-border rounded-md shadow-2xl scale-100 opacity-100 transition-all overflow-hidden">
-                <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-muted/30">
-                    <h2 className="text-small font-semibold uppercase tracking-wider text-primary">{title}</h2>
-                    <button onClick={onClose} className="text-muted-foreground hover:text-foreground transition-colors">
-                        <X size={18} />
+            {/* Modal Panel */}
+            <div
+                className={`relative w-full ${sizeClasses[size]} bg-card border border-border rounded-lg shadow-2xl flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200`}
+                role="dialog"
+                aria-modal="true"
+            >
+                {/* Header */}
+                <div className="flex items-center justify-between p-4 sm:p-6 border-b border-border">
+                    <h2 className="text-lg font-black uppercase tracking-tight text-foreground">
+                        {title}
+                    </h2>
+                    <button
+                        onClick={onClose}
+                        className="p-2 -mr-2 text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-full transition-colors"
+                    >
+                        <X size={20} />
                     </button>
                 </div>
 
-                <div className="p-5 max-h-[70vh] overflow-y-auto custom-scrollbar">
+                {/* Content */}
+                <div className="flex-1 overflow-y-auto p-4 sm:p-6 custom-scrollbar">
                     {children}
                 </div>
-
-                {footer && (
-                    <div className="flex items-center justify-end gap-2 px-4 py-3 border-t border-border bg-muted/30">
-                        {footer}
-                    </div>
-                )}
             </div>
-        </div>,
-        document.body
+        </div>
     )
+
+    return createPortal(modalContent, document.body)
 }

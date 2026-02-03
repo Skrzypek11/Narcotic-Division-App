@@ -45,7 +45,7 @@ export default function RichTextEditor({ content, onChange, editable = true, pla
         },
         editorProps: {
             attributes: {
-                class: `prose prose-sm dark:prose-invert max-w-none focus:outline-none min-h-[${minHeight}] p-4 bg-transparent text-foreground/90 font-mono leading-relaxed`
+                class: 'tiptap-editor'
             }
         },
         immediatelyRender: false,
@@ -120,6 +120,51 @@ export default function RichTextEditor({ content, onChange, editable = true, pla
 
             {/* Editor Area */}
             <div className="flex-1 overflow-y-auto custom-scrollbar bg-black/20">
+                <style dangerouslySetInnerHTML={{
+                    __html: `
+                    .tiptap-editor {
+                        min-height: ${minHeight};
+                        padding: 1rem;
+                        background: transparent;
+                        color: rgba(255, 255, 255, 0.9);
+                        line-height: 1.75;
+                        outline: none;
+                    }
+                    .tiptap-editor ul {
+                        list-style-type: disc !important;
+                        padding-left: 1.5rem !important;
+                        margin: 0.5rem 0 !important;
+                    }
+                    .tiptap-editor ol {
+                        list-style-type: decimal !important;
+                        padding-left: 1.5rem !important;
+                        margin: 0.5rem 0 !important;
+                    }
+                    .tiptap-editor li {
+                        margin: 0.25rem 0 !important;
+                        display: list-item !important;
+                    }
+                    .tiptap-editor blockquote {
+                        border-left: 3px solid hsl(var(--primary)) !important;
+                        padding-left: 1rem !important;
+                        margin: 0.5rem 0 !important;
+                        font-style: italic !important;
+                        opacity: 0.8 !important;
+                    }
+                    .tiptap-editor h1 {
+                        font-size: 1.5rem !important;
+                        font-weight: 900 !important;
+                        margin: 1rem 0 0.5rem !important;
+                    }
+                    .tiptap-editor h2 {
+                        font-size: 1.25rem !important;
+                        font-weight: 800 !important;
+                        margin: 0.75rem 0 0.5rem !important;
+                    }
+                    .tiptap-editor p {
+                        margin: 0.5rem 0 !important;
+                    }
+                `}} />
                 <EditorContent editor={editor} className="h-full" />
             </div>
 

@@ -7,11 +7,12 @@ export const en = {
         cancel: "Cancel",
         actions: "Actions",
         confirm: "Confirm",
+        confirm_delete: "Confirm Deletion",
         unknown: "Unknown",
         no_results: "No results"
     },
     auth: {
-        title: "Narcotic Division",
+        title: "NARCOTIC DIVISION",
         subtitle: "Law Enforcement MDT",
         secure_login: "Officer Authentication",
         email: "Email Address",
@@ -42,7 +43,14 @@ export const en = {
         logout: "Sign Out",
         user_loading: "Authenticating...",
         operations: "Operations",
-        system: "System"
+        system: "System",
+        footer: {
+            terminal_active: "Terminal node active",
+            intell_terminal: "Intell Terminal",
+            agent_unknown: "Agent UNKNOWN",
+            status_active: "Active",
+            online: "Online"
+        }
     },
     settings: {
         title: "System Configuration",
@@ -317,7 +325,7 @@ export const en = {
         filter_placeholder: "Filter Registry...",
         loading: "Loading Registry Data...",
         list: {
-            citizen: "Citizen / Subject",
+            citizen: "Citizen",
             drug: "Substance",
             quantity: "Quantity",
             date: "Date",
@@ -334,7 +342,9 @@ export const en = {
             notes_label: "Additional Notes",
             submit: "Log Seizure",
             cancel: "Cancel",
-            success: "Confiscation logged successfully"
+            success: "Confiscation logged successfully",
+            assign_report_label: "Assign to Report (Draft)",
+            search_report_placeholder: "Search Report..."
         },
         types: {
             marihuana: "Marihuana",
@@ -354,6 +364,21 @@ export const en = {
             link_selected: "Link Selected",
             no_linked: "No confiscations linked",
             unknown_citizen: "Unknown Citizen"
+        },
+        trash: {
+            title: "Deleted Confiscations",
+            description: "Items deleted within the last 30 days can be restored here.",
+            restore: "Restore",
+            loading: "Loading Archive...",
+            empty: "No deleted items found.",
+            table: {
+                citizen: "Citizen",
+                drug: "Drug",
+                quantity: "Quantity",
+                officer: "Officer",
+                deleted: "Deleted",
+                action: "Action"
+            }
         }
     },
     admin_panel: {
@@ -432,7 +457,8 @@ export const en = {
         },
         status: {
             unread: "Unread",
-            read: "Read"
+            read: "Read",
+            pinned_badge: "PINNED"
         },
         priority: {
             normal: "Normal",
@@ -458,7 +484,10 @@ export const en = {
             no_reads: "No reads yet"
         },
         delete: "Delete Announcement",
-        delete_confirm: "Are you sure you want to delete this announcement?"
+        delete_confirm: "Are you sure you want to delete this announcement?",
+        edit_announcement: "Edit Announcement",
+        modified: "Modified",
+        save_changes: "Save Changes"
     },
     kompendium: {
         form: {
@@ -490,8 +519,15 @@ export const en = {
         date: "Date",
         tags: "Tags",
         create: "Register Intel",
+        add_material: "Add Material",
+        edit: "Edit",
+        save_changes: "Save Changes",
+        libraries: "libraries",
+        total_materials: "materials",
+        no_libraries: "No libraries found",
         back_to_library: "Back to Library",
-        delete_confirm: "Are you sure you want to delete this document?"
+        delete_confirm: "Are you sure you want to delete this document?",
+        description: "Operational Intelligence Database"
     },
     roster: {
         title: "Division Roster",
@@ -711,7 +747,7 @@ export const pl = {
         no_results: "Brak wyników"
     },
     auth: {
-        title: "Wydział Narkotykowy",
+        title: "NARCOTIC DIVISION",
         subtitle: "MDT Służb Mundurowych",
         secure_login: "Autoryzacja Funkcjonariusza",
         email: "Adres E-mail",
@@ -742,7 +778,14 @@ export const pl = {
         logout: "Wyloguj",
         user_loading: "Autoryzacja...",
         operations: "Operacje",
-        system: "System"
+        system: "System",
+        footer: {
+            terminal_active: "Węzeł terminala aktywny",
+            intell_terminal: "Terminal Wywiadu",
+            agent_unknown: "Agent NIEZNANY",
+            status_active: "Aktywny",
+            online: "Online"
+        }
     },
     settings: {
         title: "Konfiguracja Systemu",
@@ -1035,7 +1078,9 @@ export const pl = {
             notes_label: "Dodatkowe Notatki",
             submit: "Zapisz Konfiskatę",
             cancel: "Anuluj",
-            success: "Pomyślnie zarejestrowano konfiskatę"
+            success: "Pomyślnie zarejestrowano konfiskatę",
+            assign_report_label: "Przypisz do Raportu (Szkic)",
+            search_report_placeholder: "Szukaj Raportu..."
         },
         types: {
             marihuana: "Marihuana",
@@ -1055,6 +1100,21 @@ export const pl = {
             link_selected: "Połącz Wybrane",
             no_linked: "Brak powiązanych konfiskat",
             unknown_citizen: "Nieznany Obywatel"
+        },
+        trash: {
+            title: "Usunięte Konfiskaty",
+            description: "Elementy usunięte w ciągu ostatnich 30 dni mogą zostać przywrócone tutaj.",
+            restore: "Przywróć",
+            loading: "Ładowanie Archiwum...",
+            empty: "Nie znaleziono usuniętych elementów.",
+            table: {
+                citizen: "Obywatel",
+                drug: "Substancja",
+                quantity: "Ilość",
+                officer: "Funkcjonariusz",
+                deleted: "Usunięto",
+                action: "Akcja"
+            }
         }
     },
     admin_panel: {
@@ -1133,7 +1193,8 @@ export const pl = {
         },
         status: {
             unread: "Nieprzeczytane",
-            read: "Przeczytane"
+            read: "Przeczytane",
+            pinned_badge: "PRZYPIĘTE"
         },
         priority: {
             normal: "Normalny",
@@ -1159,7 +1220,10 @@ export const pl = {
             no_reads: "Brak odczytów"
         },
         delete: "Usuń Ogłoszenie",
-        delete_confirm: "Czy na pewno chcesz usunąć to ogłoszenie?"
+        delete_confirm: "Czy na pewno chcesz usunąć to ogłoszenie?",
+        edit_announcement: "Edytuj Ogłoszenie",
+        modified: "Zmodyfikowano",
+        save_changes: "Zapisz Zmiany"
     },
     kompendium: {
         form: {
@@ -1189,10 +1253,16 @@ export const pl = {
         author: "Autor",
         date: "Data",
         tags: "Tagi",
-        create: "Rejestracja",
-        register_intel: "Zarejestruj Dane",
+        create: "Rejestruj Dane",
+        add_material: "Dodaj Materiał",
+        edit: "Edytuj",
+        save_changes: "Zapisz Zmiany",
+        libraries: "bibliotek",
+        total_materials: "materiałów",
+        no_libraries: "Nie znaleziono bibliotek",
         back_to_library: "Powrót do Biblioteki",
-        delete_confirm: "Czy na pewno usunąć ten dokument?"
+        delete_confirm: "Czy na pewno chcesz usunąć ten dokument?",
+        description: "Baza Danych Operacyjnych"
     },
     roster: {
         title: "Lista Jednostki",
@@ -1201,9 +1271,9 @@ export const pl = {
         status_filter: "Filtr Statusu",
         all_personnel: "Wszyscy Funkcjonariusze",
         status_types: {
-            active: "Operacyjny / Aktywny",
-            standby: "W Gotowości",
-            leave: "Na Urlopie",
+            active: "Aktywny",
+            standby: "Spoczynek",
+            leave: "Urlop",
             suspended: "Zawieszony",
             all: "Wszyscy Funkcjonariusze"
         },

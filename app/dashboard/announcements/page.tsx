@@ -1,14 +1,25 @@
 "use client"
 
 import { useState, useEffect, useCallback } from "react"
+import { createPortal } from "react-dom"
 import { useSession } from "next-auth/react"
 import { useTranslation } from "@/lib/i18n"
-import { getAnnouncements, markAsRead, createAnnouncement, deleteAnnouncement, getReadReceipts } from "@/app/actions/announcements"
+import { getAnnouncements, markAsRead, createAnnouncement, updateAnnouncement, deleteAnnouncement, getReadReceipts } from "@/app/actions/announcements"
 import {
     Bell, Plus, Shield, Clock, CheckCircle2,
     AlertTriangle, Info, Zap, X, Send,
-    Eye, User, Check, Trash2, Users
+    Eye, User, Check, Trash2, Users, Edit2
 } from "lucide-react"
+
+import { PageHeader } from "@/components/dashboard/PageHeader"
+import RichTextEditor from "@/components/shared/RichTextEditor"
+
+// Helper to strip HTML tags for preview
+const stripHtml = (html: string) => {
+    const tmp = document.createElement("div")
+    tmp.innerHTML = html
+    return tmp.textContent || tmp.innerText || ""
+}
 
 export default function AnnouncementsPage() {
     const { data: session } = useSession()
@@ -17,6 +28,7 @@ export default function AnnouncementsPage() {
     const [filter, setFilter] = useState('all') // all, unread, read
     const [selectedAnnouncement, setSelectedAnnouncement] = useState<any>(null)
     const [isCreateModalOpen, setIsCreateModalOpen] = useState(false)
+    const [editData, setEditData] = useState<any>(null)
     const [loading, setLoading] = useState(true)
     const [readers, setReaders] = useState<any[]>([])
     const [loadingReaders, setLoadingReaders] = useState(false)
@@ -82,53 +94,72 @@ export default function AnnouncementsPage() {
         <>
             <div className="animate-fade-in space-y-6 pb-20">
                 {/* Header */}
-                <header className="page-header border border-border p-8 rounded-md bg-card shadow-2xl relative overflow-hidden group">
-                    <div className="page-title-group relative z-10">
-                        <h1 className="page-title !italic !leading-none mb-1">
-                            {dict.announcements.title}
-                        </h1>
-                        <p className="page-subtitle flex items-center gap-2">
-                            <Bell size={14} className="text-primary" />
-                            {dict.announcements.subtitle}
-                        </p>
-                    </div>
-
+                <PageHeader
+                    title={dict.announcements.title}
+                    description={dict.announcements.subtitle}
+                    icon={Bell}
+                    breadcrumbs={
+                        <>
+                            <span className="text-[10px] uppercase tracking-[0.2em] font-black text-primary/70">
+                                DASHBOARD
+                            </span>
+                            <span className="text-border">/</span>
+                            <span className="text-[10px] uppercase tracking-[0.2em] font-black text-foreground">
+                                {dict.announcements.title}
+                            </span>
+                        </>
+                    }
+                >
                     {isAdmin && (
                         <button
                             onClick={() => setIsCreateModalOpen(true)}
-                            className="btn-primary relative z-10"
+                            className="btn-primary"
                         >
                             <Plus size={16} />
                             {dict.announcements.create}
                         </button>
                     )}
+                </PageHeader>
 
-                    <div className="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
-                        <Bell size={140} className="text-primary rotate-12" />
+
+                {/* Integrated Control Bar with Counts */}
+                <div className="card-container p-1 bg-muted/10">
+                    <div className="flex items-center gap-1">
+                        {[
+                            { key: 'all', label: dict.announcements.filter.all, count: announcements.length },
+                            { key: 'unread', label: dict.announcements.filter.unread, count: announcements.filter(a => !a.isRead).length },
+                            { key: 'read', label: dict.announcements.filter.read, count: announcements.filter(a => a.isRead).length }
+                        ].map((f) => (
+                            <button
+                                key={f.key}
+                                onClick={() => setFilter(f.key)}
+                                className={`flex-1 px-6 py-3.5 text-[11px] font-black uppercase tracking-widest rounded transition-all relative overflow-hidden group ${filter === f.key
+                                    ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/20'
+                                    : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+                                    }`}
+                            >
+                                <span className="relative z-10 flex items-center justify-center gap-2">
+                                    {f.label}
+                                    <span className={`px-2 py-0.5 rounded text-[10px] font-black ${filter === f.key
+                                        ? 'bg-primary-foreground/20 text-primary-foreground'
+                                        : 'bg-muted text-muted-foreground'
+                                        }`}>
+                                        {f.count}
+                                    </span>
+                                </span>
+                                {filter === f.key && (
+                                    <div className="absolute inset-0 bg-gradient-to-r from-primary/0 via-primary/10 to-primary/0 animate-pulse"></div>
+                                )}
+                            </button>
+                        ))}
                     </div>
-                </header>
-
-                {/* Filters */}
-                <div className="flex items-center gap-2 bg-muted/20 p-1 rounded-md border border-border/40 w-fit">
-                    {['all', 'unread', 'read'].map((f) => (
-                        <button
-                            key={f}
-                            onClick={() => setFilter(f)}
-                            className={`px-6 py-2 text-[10px] font-black uppercase tracking-widest rounded transition-all ${filter === f
-                                ? 'bg-primary text-primary-foreground shadow-lg'
-                                : 'text-muted-foreground hover:text-foreground'
-                                }`}
-                        >
-                            {dict.announcements.filter[f as keyof typeof dict.announcements.filter]}
-                        </button>
-                    ))}
                 </div>
 
-                {/* List */}
-                <div className="grid grid-cols-1 gap-4">
+                {/* Enhanced Announcements List */}
+                <div className="grid grid-cols-1 gap-3">
                     {loading ? (
                         Array.from({ length: 3 }).map((_, i) => (
-                            <div key={i} className="h-32 bg-card/50 border border-border/50 rounded animate-pulse" />
+                            <div key={i} className="h-28 bg-card/50 border border-border/50 rounded animate-pulse" />
                         ))
                     ) : filteredAnnouncements.length > 0 ? (
                         filteredAnnouncements.map((a) => {
@@ -138,49 +169,86 @@ export default function AnnouncementsPage() {
                                 <div
                                     key={a.id}
                                     onClick={() => setSelectedAnnouncement(a)}
-                                    className={`card-container p-6 hover:border-primary/40 transition-all cursor-pointer shadow-xl overflow-hidden ${a.isPinned ? 'ring-1 ring-primary/20 shadow-primary/5' : ''}`}
+                                    className={`card-container group cursor-pointer transition-all duration-300 overflow-hidden relative
+                                        ${!a.isRead ? 'border-l-4 border-l-primary bg-primary/5 hover:bg-primary/10' : 'hover:border-primary/30'}
+                                        ${a.isPinned ? 'ring-1 ring-primary/20' : ''}
+                                    `}
                                 >
-                                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
-                                        <div className="flex items-start gap-6">
-                                            <div className={`shrink-0 w-12 h-12 rounded flex items-center justify-center ${styles.bg} ${styles.text} border ${styles.border} shadow-inner`}>
-                                                <Icon size={24} />
+                                    {/* Unread Indicator Dot */}
+                                    {!a.isRead && (
+                                        <div className="absolute top-4 right-4 z-20">
+                                            <div className="relative">
+                                                <div className="w-2.5 h-2.5 bg-primary rounded-full animate-pulse"></div>
+                                                <div className="absolute inset-0 w-2.5 h-2.5 bg-primary rounded-full animate-ping opacity-75"></div>
                                             </div>
-                                            <div className="space-y-2">
-                                                <div className="flex items-center gap-3 flex-wrap">
-                                                    <h3 className="text-lg font-black uppercase tracking-tight text-foreground group-hover:text-primary transition-colors leading-none italic">{a.title}</h3>
+                                        </div>
+                                    )}
+
+                                    <div className="p-5 space-y-3">
+                                        {/* Header: Title + Badges */}
+                                        <div className="flex items-start justify-between gap-4">
+                                            <div className="flex-1 space-y-2">
+                                                <div className="flex items-center gap-2 flex-wrap">
+                                                    <h3 className={`text-base font-black uppercase tracking-tight leading-none italic transition-colors
+                                                        ${!a.isRead ? 'text-foreground' : 'text-foreground/60'}
+                                                        group-hover:text-primary
+                                                    `}>
+                                                        {a.title}
+                                                    </h3>
                                                     {a.isPinned && (
-                                                        <span className="flex items-center gap-1.5 px-2 py-0.5 bg-primary/10 border border-primary/20 text-primary text-[9px] font-black uppercase tracking-widest rounded-full animate-pulse">
-                                                            <Zap size={10} /> PINNED
+                                                        <span className="flex items-center gap-1 px-2 py-0.5 bg-primary/10 border border-primary/20 text-primary text-[8px] font-black uppercase tracking-widest rounded-full">
+                                                            <Zap size={9} /> {dict.announcements.status.pinned_badge}
                                                         </span>
                                                     )}
-                                                    <span className={`status-badge ${a.priority === 'critical' ? 'status-badge-rejected' :
-                                                        a.priority === 'high' ? 'status-badge-pending' : 'status-badge-approved'
-                                                        }`}>
-                                                        {dict.announcements.priority[a.priority as keyof typeof dict.announcements.priority]}
-                                                    </span>
                                                 </div>
-                                                <p className="text-[12px] text-muted-foreground/80 line-clamp-1 max-w-3xl font-medium tracking-wide">
-                                                    {a.body}
+                                                <p className={`text-[11px] font-medium tracking-wide line-clamp-2 transition-colors
+                                                    ${!a.isRead ? 'text-muted-foreground' : 'text-muted-foreground/60'}
+                                                `}>
+                                                    {stripHtml(a.body)}
                                                 </p>
+                                            </div>
+
+                                            {/* Priority Icon Badge */}
+                                            <div className={`shrink-0 w-10 h-10 rounded flex items-center justify-center ${styles.bg} ${styles.text} border ${styles.border} shadow-inner`}>
+                                                <Icon size={20} />
                                             </div>
                                         </div>
 
-                                        <div className="flex items-center gap-8 self-end md:self-auto shrink-0 border-l border-border/20 pl-8 h-full">
-                                            <div className="space-y-1.5 text-right hidden sm:block">
-                                                <div className="text-[9px] uppercase text-muted-foreground font-black tracking-widest opacity-40">Status</div>
-                                                <div className={`text-[10px] font-black uppercase flex items-center gap-2 justify-end ${a.isRead ? 'text-green-500' : 'text-primary'}`}>
-                                                    {a.isRead ? <CheckCircle2 size={12} /> : <Clock size={12} />}
-                                                    {a.isRead ? dict.announcements.status.read : dict.announcements.status.unread}
-                                                </div>
+                                        {/* Footer: Date, Author, Status */}
+                                        <div className="flex items-center justify-between gap-4 pt-2 border-t border-border/30">
+                                            <div className="flex items-center gap-4 text-[9px] font-bold uppercase tracking-wider text-muted-foreground/70">
+                                                {/* Date */}
+                                                <span className="flex items-center gap-1.5">
+                                                    <Clock size={10} className="opacity-60" />
+                                                    {new Date(a.createdAt).toLocaleDateString(undefined, {
+                                                        month: 'short',
+                                                        day: 'numeric',
+                                                        hour: '2-digit',
+                                                        minute: '2-digit'
+                                                    })}
+                                                </span>
+
+                                                {/* Author */}
+                                                <span className="flex items-center gap-1.5">
+                                                    <User size={10} className="opacity-60" />
+                                                    {a.author.rpName}
+                                                </span>
                                             </div>
-                                            <div className="space-y-1.5 text-right">
-                                                <div className="text-[9px] uppercase text-muted-foreground font-black tracking-widest opacity-40">Author</div>
-                                                <div className="text-[11px] text-foreground font-black uppercase tracking-tight">{a.author.rpName}</div>
-                                                <div className="text-[9px] text-primary/60 font-black uppercase tracking-widest leading-none">{a.author.rank.name}</div>
+
+                                            {/* Priority + Status Badge */}
+                                            <div className="flex items-center gap-2">
+                                                <span className={`px-2 py-0.5 border text-[8px] font-black uppercase tracking-widest rounded-full ${styles.bg} ${styles.border} ${styles.text}`}>
+                                                    {dict.announcements.priority[a.priority as keyof typeof dict.announcements.priority]}
+                                                </span>
+                                                <span className={`flex items-center gap-1 text-[9px] font-black uppercase ${a.isRead ? 'text-green-500/70' : 'text-primary'}`}>
+                                                    {a.isRead ? <CheckCircle2 size={11} /> : <Clock size={11} />}
+                                                </span>
                                             </div>
                                         </div>
                                     </div>
-                                    <div className="absolute top-0 right-0 h-full w-24 bg-gradient-to-l from-primary/5 to-transparent translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out"></div>
+
+                                    {/* Hover Gradient Effect */}
+                                    <div className="absolute top-0 right-0 h-full w-32 bg-gradient-to-l from-primary/5 to-transparent translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out pointer-events-none"></div>
                                 </div>
                             )
                         })
@@ -194,146 +262,237 @@ export default function AnnouncementsPage() {
             </div>
 
             {/* View Modal */}
-            {selectedAnnouncement && (
-                <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 animate-in fade-in duration-200">
-                    <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setSelectedAnnouncement(null)} />
-                    <div className="relative w-full max-w-2xl bg-[#0D0F0F] border border-border/50 rounded-lg shadow-[0_32px_128px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col max-h-[90vh]">
-                        {/* Modal Header */}
-                        <div className="px-8 py-6 border-b border-border/20 flex items-center justify-between bg-card/30">
-                            <div className="flex items-center gap-3">
-                                <Shield className="text-primary size-5" />
-                                <h2 className="text-[12px] font-black uppercase tracking-[.3em] text-foreground">Operational Bulletin</h2>
+            {selectedAnnouncement && typeof window !== 'undefined' && createPortal(
+                <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 animate-in fade-in duration-200">
+                    <div className="absolute inset-0 bg-black/70 backdrop-blur-md" onClick={() => setSelectedAnnouncement(null)} />
+                    <div className="relative w-full max-w-4xl bg-[#0D0F0F] border border-border/50 rounded-lg shadow-[0_32px_128px_rgba(0,0,0,0.9)] overflow-hidden flex flex-col max-h-[92vh]">
+                        {/* Compact Header */}
+                        <div className="px-6 py-3 border-b border-border/20 flex items-center justify-between bg-card/20">
+                            <div className="flex items-center gap-2">
+                                {selectedAnnouncement.isPinned && (
+                                    <span className="flex items-center gap-1 px-2 py-0.5 bg-primary/10 border border-primary/20 text-primary text-[8px] font-black uppercase tracking-widest rounded-full">
+                                        <Zap size={9} /> {dict.announcements.status.pinned_badge}
+                                    </span>
+                                )}
+                                <span className={`px-2 py-0.5 border text-[8px] font-black uppercase tracking-widest rounded-full ${getPriorityStyles(selectedAnnouncement.priority).bg} ${getPriorityStyles(selectedAnnouncement.priority).border} ${getPriorityStyles(selectedAnnouncement.priority).text}`}>
+                                    {dict.announcements.priority?.[selectedAnnouncement.priority as keyof typeof dict.announcements.priority]?.toUpperCase() || selectedAnnouncement.priority.toUpperCase()}
+                                </span>
                             </div>
-                            <button onClick={() => setSelectedAnnouncement(null)} className="p-2 hover:bg-white/5 rounded-full transition-colors text-muted-foreground hover:text-white">
-                                <X size={20} />
+                            <button onClick={() => setSelectedAnnouncement(null)} className="p-1.5 hover:bg-white/5 rounded-full transition-colors text-muted-foreground hover:text-white">
+                                <X size={18} />
                             </button>
                         </div>
 
-                        {/* Modal Content */}
-                        <div className="flex-1 overflow-y-auto p-10 custom-scrollbar space-y-8">
-                            <div className="space-y-4">
-                                <div className="flex items-center gap-3 flex-wrap">
-                                    {selectedAnnouncement.isPinned && (
-                                        <span className="px-2 py-0.5 bg-primary/10 border border-primary/20 text-primary text-[9px] font-black uppercase tracking-widest rounded-full">
-                                            PINNED
-                                        </span>
-                                    )}
-                                    <span className={`px-2 py-0.5 border text-[9px] font-black uppercase tracking-widest rounded-full ${getPriorityStyles(selectedAnnouncement.priority).bg} ${getPriorityStyles(selectedAnnouncement.priority).border} ${getPriorityStyles(selectedAnnouncement.priority).text}`}>
-                                        {dict.announcements.priority?.[selectedAnnouncement.priority as keyof typeof dict.announcements.priority]?.toUpperCase() || selectedAnnouncement.priority.toUpperCase()}
-                                    </span>
-                                </div>
-                                <h1 className="text-4xl font-black uppercase italic tracking-tighter text-foreground leading-none">{selectedAnnouncement.title}</h1>
-                                <div className="flex items-center gap-6 text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 border-y border-border/10 py-4 mt-8">
-                                    <span className="flex items-center gap-2"><User size={14} className="text-primary/60" /> {selectedAnnouncement.author.rpName}</span>
-                                    <span className="flex items-center gap-2"><Clock size={14} className="text-primary/60" /> {new Date(selectedAnnouncement.createdAt).toLocaleString()}</span>
-                                    <span
-                                        className="flex items-center gap-2 cursor-help relative group/readers"
-                                        onMouseEnter={() => handleFetchReaders(selectedAnnouncement.id)}
-                                    >
-                                        <Eye size={14} className="text-primary/60" />
-                                        {selectedAnnouncement._count.readBy} {dict.announcements?.read_tracking?.title?.split(" ")[0] || "READS"}
+                        {/* Main Content - Focused on announcement body */}
+                        <div className="flex-1 overflow-y-auto p-8 custom-scrollbar space-y-6">
+                            {/* Title */}
+                            <h1 className="text-3xl font-black uppercase italic tracking-tight text-foreground leading-tight">{selectedAnnouncement.title}</h1>
 
-                                        {/* Readers Tooltip */}
-                                        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 bg-[#0D0F0F] border border-border/50 rounded-md shadow-xl opacity-0 group-hover/readers:opacity-100 transition-opacity pointer-events-none z-50 p-3">
-                                            <div className="text-[9px] font-black uppercase tracking-widest text-muted-foreground mb-2 border-b border-border/20 pb-1">
-                                                {dict.announcements?.read_tracking?.read_by || "Read By"}
-                                            </div>
-                                            {loadingReaders ? (
-                                                <div className="text-[10px] text-muted-foreground animate-pulse">{dict.announcements?.read_tracking?.loading || "Loading..."}</div>
-                                            ) : readers.length > 0 ? (
-                                                <div className="max-h-32 overflow-y-auto custom-scrollbar space-y-1">
-                                                    {readers.map((r: any) => (
-                                                        <div key={r.userId} className="flex justify-between items-center text-[10px]">
-                                                            <span className="text-foreground font-bold">{r.user.rpName}</span>
-                                                            <span className="text-muted-foreground text-[9px]">{new Date(r.readAt).toLocaleDateString()}</span>
-                                                        </div>
-                                                    ))}
-                                                </div>
-                                            ) : (
-                                                <div className="text-[10px] text-muted-foreground italic">{dict.announcements?.read_tracking?.no_reads || "No reads"}</div>
-                                            )}
-                                        </div>
+                            {/* Metadata Bar */}
+                            <div className="flex items-center gap-4 text-[9px] font-bold uppercase tracking-wider text-muted-foreground/60 pb-4 border-b border-border/10">
+                                <span className="flex items-center gap-1.5">
+                                    <User size={11} className="text-primary/50" />
+                                    {selectedAnnouncement.author.rpName}
+                                </span>
+                                <span className="flex items-center gap-1.5">
+                                    <Clock size={11} className="text-primary/50" />
+                                    {new Date(selectedAnnouncement.createdAt).toLocaleString()}
+                                </span>
+                                {selectedAnnouncement.updatedAt && new Date(selectedAnnouncement.updatedAt).getTime() !== new Date(selectedAnnouncement.createdAt).getTime() && (
+                                    <span className="flex items-center gap-1.5 text-amber-500/70">
+                                        <Edit2 size={11} />
+                                        {dict.announcements.modified}
                                     </span>
-                                </div>
+                                )}
+                                <button
+                                    className="flex items-center gap-1.5 cursor-pointer ml-auto hover:text-primary transition-colors"
+                                    onClick={() => {
+                                        handleFetchReaders(selectedAnnouncement.id)
+                                        setShowReadersList(true)
+                                    }}
+                                >
+                                    <Eye size={11} className="text-primary/50" />
+                                    {selectedAnnouncement._count.readBy} {dict.announcements?.read_tracking?.title?.split(" ")[0] || "READS"}
+                                </button>
                             </div>
 
-                            <div className="text-[15px] text-foreground/90 leading-relaxed font-medium whitespace-pre-wrap selection:bg-primary selection:text-white">
-                                {selectedAnnouncement.body}
-                            </div>
+                            {/* Announcement Body - Main Focus */}
+                            <style dangerouslySetInnerHTML={{
+                                __html: `
+                                .announcement-content ul {
+                                    list-style-type: disc !important;
+                                    padding-left: 1.5rem !important;
+                                    margin: 0.5rem 0 !important;
+                                }
+                                .announcement-content ol {
+                                    list-style-type: decimal !important;
+                                    padding-left: 1.5rem !important;
+                                    margin: 0.5rem 0 !important;
+                                }
+                                .announcement-content li {
+                                    margin: 0.25rem 0 !important;
+                                    display: list-item !important;
+                                }
+                                .announcement-content blockquote {
+                                    border-left: 3px solid hsl(var(--primary)) !important;
+                                    padding-left: 1rem !important;
+                                    margin: 0.5rem 0 !important;
+                                    font-style: italic !important;
+                                    opacity: 0.8 !important;
+                                }
+                                .announcement-content h1 {
+                                    font-size: 1.5rem !important;
+                                    font-weight: 900 !important;
+                                    margin: 1rem 0 0.5rem !important;
+                                }
+                                .announcement-content h2 {
+                                    font-size: 1.25rem !important;
+                                    font-weight: 800 !important;
+                                    margin: 0.75rem 0 0.5rem !important;
+                                }
+                                .announcement-content p {
+                                    margin: 0.5rem 0 !important;
+                                }
+                            `}} />
+                            <div className="announcement-content prose prose-sm dark:prose-invert max-w-none text-foreground/95 leading-relaxed selection:bg-primary selection:text-white" dangerouslySetInnerHTML={{ __html: selectedAnnouncement.body }} />
                         </div>
 
-                        {/* Modal Footer */}
-                        <div className="px-8 py-6 bg-card/50 border-t border-border/20 flex items-center justify-between">
-                            <div className="flex -space-x-2 overflow-hidden">
-                                {/* Future: Show avatars of people who read it */}
-                                <div className="text-[10px] text-muted-foreground font-black uppercase tracking-widest bg-muted/30 px-3 py-1.5 rounded border border-border/30">
-                                    Data Source: CENTRAL_ND_SERVER
-                                </div>
-                            </div>
+                        {/* Compact Footer with Actions */}
+                        <div className="px-6 py-3 bg-card/30 border-t border-border/20 flex items-center justify-between gap-3">
+                            {isAdmin && (
+                                <button
+                                    onClick={() => handleDelete(selectedAnnouncement.id)}
+                                    className="flex items-center gap-1.5 px-3 py-2 text-red-500 hover:bg-red-500/10 rounded text-[10px] font-black uppercase tracking-wider transition-colors border border-transparent hover:border-red-500/30 ml-0"
+                                >
+                                    <Trash2 size={13} />
+                                    {dict.announcements?.delete || "Delete"}
+                                </button>
+                            )}
+
+                            {/* Edit Button (center) */}
+                            {isAdmin && (
+                                <button
+                                    onClick={() => {
+                                        setEditData(selectedAnnouncement)
+                                        setIsCreateModalOpen(true)
+                                        setSelectedAnnouncement(null)
+                                    }}
+                                    className="flex items-center gap-1.5 px-3 py-2 text-primary hover:bg-primary/10 rounded text-[10px] font-black uppercase tracking-wider transition-colors border border-transparent hover:border-primary/30"
+                                >
+                                    <Edit2 size={13} />
+                                    {dict.announcements.edit_announcement}
+                                </button>
+                            )}
 
                             {!selectedAnnouncement.isRead ? (
                                 <button
                                     onClick={() => handleMarkAsRead(selectedAnnouncement.id)}
-                                    className="flex items-center gap-3 px-8 py-3 bg-primary/10 border border-primary/30 text-primary hover:bg-primary/20 text-[11px] font-black uppercase tracking-[0.2em] rounded transition-all active:scale-95 shadow-lg shadow-primary/5"
+                                    className={`flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/30 text-primary hover:bg-primary/20 text-[10px] font-black uppercase tracking-wider rounded transition-all active:scale-95 ${!isAdmin ? 'ml-auto' : ''}`}
                                 >
-                                    <Check size={16} />
+                                    <Check size={14} />
                                     {dict.common.confirm}
                                 </button>
                             ) : (
-                                <div className="flex items-center gap-2 text-green-500 text-[11px] font-black uppercase tracking-widest bg-green-500/5 px-6 py-3 rounded border border-green-500/20">
-                                    <CheckCircle2 size={16} />
+                                <div className={`flex items-center gap-1.5 text-green-500 text-[10px] font-black uppercase tracking-wider bg-green-500/5 px-4 py-2 rounded border border-green-500/20 ${!isAdmin ? 'ml-auto' : ''}`}>
+                                    <CheckCircle2 size={14} />
                                     {dict.announcements.status.read}
                                 </div>
                             )}
                         </div>
-
-                        {/* Admin Actions */}
-                        {isAdmin && (
-                            <div className="px-8 py-4 bg-red-500/5 border-t border-red-500/10 flex justify-end">
-                                <button
-                                    onClick={() => handleDelete(selectedAnnouncement.id)}
-                                    className="flex items-center gap-2 px-4 py-2 text-red-500 hover:bg-red-500/10 rounded text-[10px] font-black uppercase tracking-widest transition-colors"
-                                >
-                                    <Trash2 size={14} />
-                                    {dict.announcements?.delete || "Delete"}
-                                </button>
-                            </div>
-                        )}
                     </div>
-                </div>
+                </div>, document.body
+            )}
+
+            {/* Readers List Modal */}
+            {showReadersList && typeof window !== 'undefined' && createPortal(
+                <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4 animate-in fade-in duration-200">
+                    <div className="absolute inset-0 bg-black/70 backdrop-blur-md" onClick={() => setShowReadersList(false)} />
+                    <div className="relative w-full max-w-md bg-[#0D0F0F] border border-border/50 rounded-lg shadow-[0_32px_128px_rgba(0,0,0,0.9)] overflow-hidden">
+                        {/* Header */}
+                        <div className="px-5 py-3 border-b border-border/20 flex items-center justify-between bg-card/20">
+                            <h3 className="text-[11px] font-black uppercase tracking-widest text-foreground">
+                                {dict.announcements?.read_tracking?.read_by || "Przeczytane przez"}
+                            </h3>
+                            <button onClick={() => setShowReadersList(false)} className="p-1.5 hover:bg-white/5 rounded-full transition-colors text-muted-foreground hover:text-white">
+                                <X size={16} />
+                            </button>
+                        </div>
+
+                        {/* Readers List */}
+                        <div className="p-4 max-h-[60vh] overflow-y-auto custom-scrollbar">
+                            {loadingReaders ? (
+                                <div className="text-center py-8 text-muted-foreground text-[11px] font-bold uppercase tracking-wider animate-pulse">
+                                    {dict.announcements?.read_tracking?.loading || "Ładowanie..."}
+                                </div>
+                            ) : readers.length > 0 ? (
+                                <div className="space-y-2">
+                                    {readers.map((r: any) => (
+                                        <div key={r.userId} className="flex items-center justify-between p-3 bg-card/30 border border-border/20 rounded hover:border-primary/30 transition-colors">
+                                            <div className="flex items-center gap-3">
+                                                <div className="w-8 h-8 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center">
+                                                    <User size={14} className="text-primary" />
+                                                </div>
+                                                <div>
+                                                    <div className="text-[11px] font-black uppercase tracking-tight text-foreground">{r.user.rpName}</div>
+                                                    <div className="text-[9px] font-bold uppercase tracking-wider text-primary/60">{r.user.rank?.name || "N/A"}</div>
+                                                </div>
+                                            </div>
+                                            <div className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground/60">
+                                                {new Date(r.readAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            ) : (
+                                <div className="text-center py-8 text-muted-foreground text-[11px] font-bold uppercase tracking-wider italic">
+                                    {dict.announcements?.read_tracking?.no_reads || "Brak odczytań"}
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                </div>, document.body
             )}
 
             {/* Create Modal (Admin) */}
             {isCreateModalOpen && isAdmin && (
                 <CreateAnnouncementModal
-                    onClose={() => setIsCreateModalOpen(false)}
+                    onClose={() => {
+                        setIsCreateModalOpen(false)
+                        setEditData(null)
+                    }}
                     onSuccess={() => {
                         setIsCreateModalOpen(false)
+                        setEditData(null)
                         fetchAnnouncements()
                     }}
                     dict={dict}
                     session={session}
+                    editData={editData}
                 />
             )}
         </>
     )
 }
 
-function CreateAnnouncementModal({ onClose, onSuccess, dict, session }: any) {
+function CreateAnnouncementModal({ onClose, onSuccess, dict, session, editData }: any) {
     const [loading, setLoading] = useState(false)
     const [formData, setFormData] = useState({
-        title: "",
-        body: "",
-        priority: "normal",
-        isPinned: false
+        title: editData?.title || "",
+        body: editData?.body || "",
+        priority: editData?.priority || "normal",
+        isPinned: editData?.isPinned || false
     })
+
+    const isEditMode = !!editData
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
         setLoading(true)
-        const res = await createAnnouncement({
-            ...formData
-        })
+
+        const res = isEditMode
+            ? await updateAnnouncement(editData.id, formData)
+            : await createAnnouncement(formData)
+
         if (res.success) {
             onSuccess()
         } else {
@@ -345,86 +504,94 @@ function CreateAnnouncementModal({ onClose, onSuccess, dict, session }: any) {
     return (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 animate-in fade-in zoom-in-95 duration-200">
             <div className="absolute inset-0 bg-black/90 backdrop-blur-md" onClick={onClose} />
-            <form onSubmit={handleSubmit} className="relative w-full max-w-2xl bg-[#0D0F0F] border border-primary/30 rounded-lg shadow-2xl flex flex-col overflow-hidden">
-                <div className="px-8 py-6 border-b border-border/20 flex items-center justify-between bg-primary/5">
-                    <div className="flex items-center gap-3 text-primary">
-                        <Plus className="size-5" />
-                        <h2 className="text-[12px] font-black uppercase tracking-[.3em]">Publish Operational Intel</h2>
+            <form onSubmit={handleSubmit} className="relative w-full max-w-3xl bg-[#0D0F0F] border border-primary/30 rounded-lg shadow-2xl flex flex-col overflow-hidden max-h-[90vh]">
+                {/* Compact Header */}
+                <div className="px-5 py-3 border-b border-border/20 flex items-center justify-between bg-primary/5">
+                    <div className="flex items-center gap-2 text-primary">
+                        {isEditMode ? <Edit2 className="size-4" /> : <Plus className="size-4" />}
+                        <h2 className="text-[10px] font-black uppercase tracking-[.25em]">
+                            {isEditMode ? dict.announcements.edit_announcement : dict.announcements.create_modal}
+                        </h2>
                     </div>
-                    <button type="button" onClick={onClose} className="p-2 hover:bg-white/5 rounded-full transition-colors text-muted-foreground hover:text-white">
-                        <X size={20} />
+                    <button type="button" onClick={onClose} className="p-1.5 hover:bg-white/5 rounded-full transition-colors text-muted-foreground hover:text-white">
+                        <X size={18} />
                     </button>
                 </div>
 
-                <div className="p-10 space-y-8">
-                    <div className="space-y-2">
-                        <label className="text-[10px] font-black uppercase tracking-widest text-primary/60">{dict.announcements.form.title}</label>
+                {/* Compact Form */}
+                <div className="flex-1 overflow-y-auto p-6 space-y-4 custom-scrollbar">
+                    {/* Title */}
+                    <div className="space-y-1.5">
+                        <label className="text-[9px] font-black uppercase tracking-widest text-primary/60">{dict.announcements.form.title}</label>
                         <input
                             required
                             value={formData.title}
                             onChange={e => setFormData({ ...formData, title: e.target.value })}
-                            className="w-full bg-white/[0.03] border border-border/50 rounded px-6 py-4 text-lg font-black uppercase tracking-tight italic placeholder:opacity-20 focus:outline-none focus:border-primary/50 transition-colors"
-                            placeholder="OPERATION_CODENAME / INTEL_TITLE"
+                            className="w-full bg-white/[0.03] border border-border/50 rounded px-4 py-3 text-base font-black uppercase tracking-tight italic placeholder:opacity-20 focus:outline-none focus:border-primary/50 transition-colors"
+                            placeholder={dict.announcements.form.title_placeholder}
                         />
                     </div>
 
-                    <div className="grid grid-cols-2 gap-8">
-                        <div className="space-y-2">
-                            <label className="text-[10px] font-black uppercase tracking-widest text-primary/60">{dict.announcements.form.priority}</label>
+                    {/* Priority + Pinned (inline) */}
+                    <div className="grid grid-cols-2 gap-3">
+                        <div className="space-y-1.5">
+                            <label className="text-[9px] font-black uppercase tracking-widest text-primary/60">{dict.announcements.form.priority}</label>
                             <select
                                 value={formData.priority}
                                 onChange={e => setFormData({ ...formData, priority: e.target.value })}
-                                className="w-full bg-[#0D0F0F] border border-border/50 rounded px-4 py-3 text-[11px] font-black uppercase tracking-widest focus:outline-none focus:border-primary/50 transition-all cursor-pointer"
+                                className="w-full bg-[#0D0F0F] border border-border/50 rounded px-3 py-2.5 text-[10px] font-black uppercase tracking-widest focus:outline-none focus:border-primary/50 transition-all cursor-pointer"
                             >
-                                <option value="normal">Normal</option>
-                                <option value="high">High Priority</option>
-                                <option value="critical">Critical / Urgent</option>
+                                <option value="normal">{dict.announcements.priority.normal}</option>
+                                <option value="high">{dict.announcements.priority.high}</option>
+                                <option value="critical">{dict.announcements.priority.critical}</option>
                             </select>
                         </div>
-                        <div className="space-y-2">
-                            <label className="text-[10px] font-black uppercase tracking-widest text-primary/60">Interaction</label>
-                            <label className="flex items-center gap-3 w-full bg-[#0D0F0F] border border-border/50 rounded px-4 py-3 cursor-pointer hover:bg-white/5 transition-all">
+                        <div className="space-y-1.5">
+                            <label className="text-[9px] font-black uppercase tracking-widest text-primary/60">Options</label>
+                            <label className="flex items-center gap-2 w-full bg-[#0D0F0F] border border-border/50 rounded px-3 py-2.5 cursor-pointer hover:bg-white/5 transition-all">
                                 <input
                                     type="checkbox"
                                     checked={formData.isPinned}
                                     onChange={e => setFormData({ ...formData, isPinned: e.target.checked })}
-                                    className="size-4 accent-primary"
+                                    className="size-3.5 accent-primary"
                                 />
-                                <span className="text-[11px] font-black uppercase tracking-widest text-foreground">{dict.announcements.form.pinned}</span>
+                                <span className="text-[10px] font-black uppercase tracking-widest text-foreground">{dict.announcements.form.pinned}</span>
                             </label>
                         </div>
                     </div>
 
-                    <div className="space-y-2">
-                        <label className="text-[10px] font-black uppercase tracking-widest text-primary/60">{dict.announcements.form.body}</label>
-                        <textarea
-                            required
-                            rows={8}
-                            value={formData.body}
-                            onChange={e => setFormData({ ...formData, body: e.target.value })}
-                            className="w-full bg-white/[0.03] border border-border/50 rounded px-6 py-4 text-[13px] font-medium leading-relaxed selection:bg-primary selection:text-white focus:outline-none focus:border-primary/50 transition-all resize-none italic"
-                            placeholder="Type operational intel content here..."
-                        />
+                    {/* Rich Text Editor - Main Focus */}
+                    <div className="space-y-1.5">
+                        <label className="text-[9px] font-black uppercase tracking-widest text-primary/60">{dict.announcements.form.body}</label>
+                        <div className="min-h-[300px]">
+                            <RichTextEditor
+                                content={formData.body}
+                                onChange={(html) => setFormData({ ...formData, body: html })}
+                                placeholder={dict.announcements.form.body_placeholder}
+                                minHeight="300px"
+                            />
+                        </div>
                     </div>
                 </div>
 
-                <div className="px-8 py-6 bg-muted/10 border-t border-border/20 flex gap-4">
+                {/* Compact Footer */}
+                <div className="px-5 py-3 bg-muted/10 border-t border-border/20 flex gap-3">
                     <button
                         type="button"
                         onClick={onClose}
-                        className="flex-1 py-4 bg-muted/20 text-muted-foreground border border-border/50 text-[11px] font-black uppercase tracking-widest rounded hover:bg-muted/30 transition-all"
+                        className="flex-1 py-2.5 bg-muted/20 text-muted-foreground border border-border/50 text-[10px] font-black uppercase tracking-widest rounded hover:bg-muted/30 transition-all"
                     >
                         {dict.common.cancel}
                     </button>
                     <button
                         type="submit"
                         disabled={loading}
-                        className="flex-1 py-4 bg-primary text-primary-foreground text-[11px] font-black uppercase tracking-widest rounded border border-primary/50 shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all disabled:opacity-50 flex items-center justify-center gap-3"
+                        className="flex-1 py-2.5 bg-primary text-primary-foreground text-[10px] font-black uppercase tracking-widest rounded border border-primary/50 shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
                     >
                         {loading ? 'TRANSMITTING...' : (
                             <>
-                                <Send size={16} />
-                                {dict.announcements.form.publish}
+                                <Send size={14} />
+                                {isEditMode ? dict.announcements.save_changes : dict.announcements.form.publish}
                             </>
                         )}
                     </button>

@@ -54,7 +54,7 @@ export async function createCompendiumDoc(data: {
                 authorId: user.id
             }
         });
-        revalidatePath("/dashboard/kompendium");
+        revalidatePath("/dashboard/library");
         return { success: true, data: doc };
     } catch (error) {
         console.error("Failed to create compendium doc:", error);
@@ -112,7 +112,7 @@ export async function updateCompendiumDoc(id: string, updates: Prisma.Compendium
             where: { id },
             data: updates
         });
-        revalidatePath("/dashboard/kompendium");
+        revalidatePath("/dashboard/library");
         return { success: true };
     } catch (error) {
         console.error("Update Compendium Doc Error:", error);
@@ -131,7 +131,7 @@ export async function deleteCompendiumDoc(id: string) {
         await prisma.compendiumDoc.delete({
             where: { id }
         });
-        revalidatePath("/dashboard/kompendium");
+        revalidatePath("/dashboard/library");
         return { success: true };
     } catch (error) {
         console.error("Delete Compendium Doc Error:", error);

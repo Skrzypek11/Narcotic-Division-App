@@ -51,7 +51,7 @@ export default function Sidebar() {
         { name: dict.sidebar.reports, href: "/dashboard/reports", icon: FileText },
         { name: dict.sidebar.cases, href: "/dashboard/cases", icon: Briefcase },
         { name: dict.sidebar.announcements, href: "/dashboard/announcements", icon: Bell, badge: unreadCount },
-        { name: dict.sidebar.kompendium, href: "/dashboard/kompendium", icon: BookOpen },
+        { name: dict.sidebar.kompendium, href: "/dashboard/library", icon: BookOpen },
     ]
 
     const adminLinks = [
@@ -105,10 +105,15 @@ export default function Sidebar() {
                         />
                     </div>
                     <div className="flex flex-col min-w-0 justify-center">
-                        <span className="text-[13px] font-black uppercase tracking-[0.1em] text-foreground leading-none">Narcotic</span>
-                        <span className="text-[13px] font-black uppercase tracking-[0.1em] text-foreground leading-none mt-0.5">Division</span>
+                        <div className="flex flex-col">
+                            <span className="text-[13px] font-black uppercase tracking-[0.1em] text-foreground leading-none text-nowrap">
+                                {dict.auth.title}
+                            </span>
+                        </div>
                         <div className="flex items-center gap-2 mt-1">
-                            <span className="text-[8px] font-bold uppercase tracking-[0.2em] text-primary opacity-80 whitespace-nowrap leading-none">Intell Terminal</span>
+                            <span className="text-[8px] font-bold uppercase tracking-[0.2em] text-primary opacity-80 whitespace-nowrap leading-none">
+                                {dict.sidebar.footer.intell_terminal}
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -203,7 +208,7 @@ export default function Sidebar() {
                             <div className="absolute -bottom-0.5 -right-0.5 w-2 h-2 bg-primary border-2 border-background rounded-full animate-pulse shadow-[0_0_8px_rgba(var(--primary),0.5)]"></div>
                         </div>
                         <div className="flex-1 min-w-0 overflow-hidden">
-                            <div className="text-[10px] font-black uppercase tracking-tight text-foreground truncate">{user?.name || "Agent UNKNOWN"}</div>
+                            <div className="text-[10px] font-black uppercase tracking-tight text-foreground truncate">{user?.name || dict.sidebar.footer.agent_unknown}</div>
                             <div className="text-[8px] font-bold uppercase tracking-widest text-primary/80 truncate">{user?.rank?.name || dict.sidebar.user_loading}</div>
                         </div>
                         <button
@@ -215,7 +220,7 @@ export default function Sidebar() {
                         </button>
                     </div>
                     <div className="mt-2 px-1 flex items-center justify-between text-[8px] font-black uppercase tracking-[0.1em] text-muted-foreground/60">
-                        <span>Terminal node active</span>
+                        <span>{dict.sidebar.footer.terminal_active}</span>
                         <span className="flex items-center gap-1"><Activity size={8} /> 4.2ms</span>
                     </div>
                 </div>

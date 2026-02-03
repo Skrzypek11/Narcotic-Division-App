@@ -68,6 +68,45 @@ export async function createAnnouncement(data: {
     }
 }
 
+export async function updateAnnouncement(id: string, data: {
+    title: string;
+    body: string;
+    priority: string;
+    isPinned: boolean;
+}) {
+    const user = await getServerUser();
+    if (!user) return { success: false, error: "Unauthorized" };
+
+    const isAdmin = (user.accessLevel >= 90) || user.isRoot;
+    if (!isAdmin) return { success: false, error: "Administrative privileges required" };
+
+    try {
+        // Delete all read receipts to force re-confirmation
+        await prisma.announcementRead.deleteMany({
+            where: { announcementId: id }
+        });
+
+        // Update the announcement
+        const announcement = await prisma.announcement.update({
+            where: { id },
+            data: {
+                title: data.title,
+                body: data.body,
+                priority: data.priority,
+                isPinned: data.isPinned,
+                updatedAt: new Date()
+            }
+        });
+
+        revalidatePath("/dashboard");
+        revalidatePath("/dashboard/announcements");
+        return { success: true, data: announcement };
+    } catch (error) {
+        console.error("Failed to update announcement:", error);
+        return { success: false, error: "Database error" };
+    }
+}
+
 export async function markAsRead(announcementId: string) {
     const user = await getServerUser();
     if (!user) return { success: false, error: "Unauthorized" };

@@ -212,3 +212,19 @@ export async function updateCase(id: string, data: {
         return { success: false, error: "Failed to update case" }
     }
 }
+
+export async function deleteCase(id: string) {
+    const user = await getServerUser()
+    if (!user) return { success: false, error: "Unauthorized" }
+
+    if (!user.isRoot) return { success: false, error: "Only Root can delete cases" }
+
+    try {
+        await prisma.caseModel.delete({ where: { id } })
+        revalidatePath("/dashboard/cases")
+        return { success: true }
+    } catch (error) {
+        console.error("Delete Case Error:", error)
+        return { success: false, error: "Failed to delete case" }
+    }
+}

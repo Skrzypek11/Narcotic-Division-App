@@ -192,10 +192,40 @@ export async function submitReport(id: string) {
             const now = new Date()
             const year = now.getFullYear().toString().slice(-2)
             const month = (now.getMonth() + 1).toString().padStart(2, "0")
-            const count = await prisma.report.count({
-                where: { NOT: { reportNumber: null } }
+
+            // ATOMIC NUMBERING STRATEGY
+            // Use a transaction to ensure unique, increasing numbers
+            const result = await prisma.$transaction(async (tx) => {
+                // Get or create sequence
+                let seq = await tx.reportSequence.findUnique({ where: { id: 'default' } })
+                if (!seq) {
+                    // Initialize if missing. Try to be smart about starting point.
+                    const lastReport = await tx.report.findFirst({
+                        where: { reportNumber: { not: null } },
+                        orderBy: { reportNumber: 'desc' }
+                    })
+                    let startVal = 0
+                    if (lastReport && lastReport.reportNumber) {
+                        const parts = lastReport.reportNumber.split('-')
+                        if (parts.length === 3) {
+                            startVal = parseInt(parts[2], 10) || 0
+                        }
+                    }
+                    seq = await tx.reportSequence.create({
+                        data: { id: 'default', value: startVal }
+                    })
+                }
+
+                // Increment
+                seq = await tx.reportSequence.update({
+                    where: { id: 'default' },
+                    data: { value: { increment: 1 } }
+                })
+
+                return seq.value
             })
-            const sequence = (count + 1).toString().padStart(3, "0")
+
+            const sequence = result.toString().padStart(3, "0")
             reportNumber = `ND-${year}-${month}-${sequence}`
         }
 
@@ -219,11 +249,27 @@ export async function deleteReport(id: string) {
     const user = await getServerUser()
     if (!user) return { success: false, error: "Unauthorized" }
 
-    const isAdmin = (user.accessLevel >= 90) || user.isRoot
-    if (!isAdmin) return { success: false, error: "Administrative privileges required" }
+    // Admin (90) can reject. Root can delete.
+    const isAdmin = (user.accessLevel >= 90)
+    const isRoot = user.isRoot
+
+    if (!isAdmin && !isRoot) return { success: false, error: "Administrative privileges required" }
 
     try {
-        await prisma.report.delete({ where: { id } })
+        if (isRoot) {
+            // Root: Permanent Delete
+            await prisma.report.delete({ where: { id } })
+        } else {
+            // Admin: Soft "Delete" (Reject)
+            await prisma.report.update({
+                where: { id },
+                data: {
+                    status: 'REJECTED',
+                    rejectionReason: 'Administrative Removal'
+                }
+            })
+        }
+
         revalidatePath("/dashboard/reports")
         return { success: true }
     } catch (error) {

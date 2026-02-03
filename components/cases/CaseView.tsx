@@ -187,6 +187,27 @@ export default function CaseView({ caseData: initialCase, isAdmin }: CaseViewPro
                                 </button>
                             </div>
                         )}
+                        {session?.user?.isRoot && (
+                            <button
+                                onClick={async () => {
+                                    if (confirm(dict.common.confirm_delete || "Confirm permanent deletion?")) {
+                                        const { deleteCase } = await import("@/app/actions/cases")
+                                        const res = await deleteCase(caseData.id)
+                                        if (res.success) {
+                                            router.push("/dashboard/cases")
+                                        } else {
+                                            alert(res.error)
+                                        }
+                                    }
+                                }}
+                                className="flex items-center gap-2 bg-destructive/10 hover:bg-destructive text-destructive hover:text-destructive-foreground px-5 py-2.5 rounded-md text-small font-black uppercase tracking-widest transition-all border border-destructive/20 shadow-sm active:scale-95 ml-2"
+                            >
+                                <div className="flex items-center gap-2">
+                                    <Terminal size={16} />
+                                    DELETE
+                                </div>
+                            </button>
+                        )}
                     </div>
                 </div>
             </header>

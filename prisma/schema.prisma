@@ -192,6 +192,9 @@ model Confiscation {
   reportId    String?
   report      Report?  @relation(fields: [reportId], references: [id])
 
+  status      String   @default("ACTIVE") // ACTIVE, DELETED
+  deletedAt   DateTime?
+
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
@@ -202,3 +205,5 @@ model DrugType {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+

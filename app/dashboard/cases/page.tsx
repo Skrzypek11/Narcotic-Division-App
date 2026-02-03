@@ -9,6 +9,7 @@ import {
 } from "lucide-react"
 import { getCases } from "@/app/actions/cases"
 import { useTranslation } from "@/lib/i18n"
+import { PageHeader } from "@/components/dashboard/PageHeader"
 
 export default function CasesListPage() {
     const { data: session } = useSession()
@@ -37,9 +38,16 @@ export default function CasesListPage() {
     return (
         <div className="animate-fade-in space-y-6 pb-12">
             {/* Command Header */}
-            <header className="page-header bg-card border border-border p-6 rounded-md shadow-xl backdrop-blur-md bg-opacity-95">
-                <div className="page-title-group">
-                    <div className="flex items-center gap-2 text-muted-foreground mb-4">
+            <PageHeader
+                title={dict.cases.list.title}
+                description={
+                    <>
+                        <Terminal size={10} className="text-primary" /> CASE_INTEL_HUB :: TOTAL_ACTIVE: {cases.length}
+                    </>
+                }
+                icon={Briefcase}
+                breadcrumbs={
+                    <>
                         <span className="text-[10px] uppercase tracking-[0.2em] font-black text-primary/70">
                             {dict.sidebar.operations}
                         </span>
@@ -47,23 +55,9 @@ export default function CasesListPage() {
                         <span className="text-[10px] uppercase tracking-[0.2em] font-black text-foreground">
                             {dict.cases.list.title}
                         </span>
-                    </div>
-
-                    <div className="flex items-center gap-5">
-                        <div className="w-14 h-14 bg-primary/20 rounded flex items-center justify-center text-primary border border-primary/30 shadow-inner group">
-                            <Briefcase size={28} className="group-hover:translate-y-[-2px] transition-transform" />
-                        </div>
-                        <div>
-                            <h1 className="page-title !italic !leading-none mb-1">
-                                {dict.cases.list.title}
-                            </h1>
-                            <p className="page-subtitle leading-none flex items-center gap-2">
-                                <Terminal size={10} className="text-primary" /> CASE_INTEL_HUB :: TOTAL_ACTIVE: {cases.length}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
+                    </>
+                }
+            >
                 <div className="flex flex-wrap items-center gap-3">
                     <Link
                         href="/dashboard/cases/create"
@@ -73,7 +67,7 @@ export default function CasesListPage() {
                         {dict.cases.list.create}
                     </Link>
                 </div>
-            </header>
+            </PageHeader>
 
             {/* Assets Table */}
             <div className="card-container">

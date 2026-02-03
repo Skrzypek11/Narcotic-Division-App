@@ -240,8 +240,10 @@ export default function SceneMap({
             let newLayer: L.Layer
             const latlngs = s.coords
                 .map(c => {
-                    const x = typeof c.x === 'number' ? c.x : (c as any).lng
-                    const y = typeof c.y === 'number' ? c.y : (c as any).lat
+                    // Handle legacy data or Leaflet objects
+                    const legacy = c as unknown as { lat: number; lng: number }
+                    const x = typeof c.x === 'number' ? c.x : legacy.lng
+                    const y = typeof c.y === 'number' ? c.y : legacy.lat
                     if (typeof x !== 'number' || typeof y !== 'number') return null
                     return L.latLng(y, x)
                 })

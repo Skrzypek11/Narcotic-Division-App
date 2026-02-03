@@ -59,8 +59,6 @@ export default function CreateConfiscationPage() {
 
         let quantityInGrams = parseFloat(formData.quantity)
         if (formData.unit === "kg") quantityInGrams *= 1000
-        if (formData.unit === "oz") quantityInGrams *= 28.3495
-        if (formData.unit === "lbs") quantityInGrams *= 453.592
 
         const res = await createConfiscation({
             citizenName: formData.citizenName,
@@ -170,8 +168,6 @@ export default function CreateConfiscationPage() {
                                 >
                                     <option value="g">g</option>
                                     <option value="kg">kg</option>
-                                    <option value="oz">oz</option>
-                                    <option value="lbs">lbs</option>
                                 </select>
                             </div>
                             <div className="px-1">

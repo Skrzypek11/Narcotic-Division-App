@@ -7,6 +7,7 @@ import { Plus, FileText, Search, Eye, Download, ChevronLeft, ChevronRight, FileD
 import { useTranslation } from "@/lib/i18n"
 import { getReports } from "@/app/actions/reports"
 import { Report } from "@/lib/store/reports"
+import { PageHeader } from "@/components/dashboard/PageHeader"
 
 export default function ReportsListPage() {
     const { data: session } = useSession()
@@ -69,11 +70,22 @@ export default function ReportsListPage() {
 
     return (
         <div className="animate-fade-in space-y-6 pb-12">
-            <header className="page-header">
-                <div className="page-title-group">
-                    <h1 className="page-title">{dict.reports.list.title}</h1>
-                    <p className="page-subtitle">Narcotics & Intelligence Database</p>
-                </div>
+            <PageHeader
+                title={dict.reports.list.title}
+                description="Narcotics & Intelligence Database"
+                icon={FileText}
+                breadcrumbs={
+                    <>
+                        <span className="text-[10px] uppercase tracking-[0.2em] font-black text-primary/70">
+                            {dict.sidebar.operations}
+                        </span>
+                        <span className="text-border">/</span>
+                        <span className="text-[10px] uppercase tracking-[0.2em] font-black text-foreground">
+                            {dict.reports.list.title}
+                        </span>
+                    </>
+                }
+            >
                 <Link
                     href="/dashboard/reports/create"
                     className="btn-primary"
@@ -81,7 +93,7 @@ export default function ReportsListPage() {
                     <Plus size={16} />
                     {dict.reports.list.create}
                 </Link>
-            </header>
+            </PageHeader>
 
             <div className="card-container">
                 {reports.length === 0 ? (

@@ -16,6 +16,7 @@ import { getUsers } from "@/app/actions/user"
 import { getAnnouncements } from "@/app/actions/announcements"
 import { getSeizureStats } from "@/app/actions/confiscations"
 import SeizureStats from "@/components/dashboard/SeizureStats"
+import { PageHeader } from "@/components/dashboard/PageHeader"
 
 export default function DashboardPage() {
     const { data: session } = useSession()
@@ -89,15 +90,9 @@ export default function DashboardPage() {
     return (
         <div className="animate-fade-in space-y-10 pb-12">
             {/* Header */}
-            <header className="page-header bg-card border border-border p-4 md:p-8 rounded-md shadow-2xl backdrop-blur-md bg-opacity-95 relative overflow-hidden group">
-                <div className="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity hidden md:block">
-                    <Terminal size={120} className="text-primary rotate-12" />
-                </div>
-
-                <div className="page-title-group relative z-10">
-                    <h1 className="page-title italic !leading-none">
-                        {dict.dashboard.title}
-                    </h1>
+            <PageHeader
+                title={dict.dashboard.title}
+                description={
                     <div className="flex flex-wrap items-center gap-4 text-[11px] text-muted-foreground uppercase tracking-[0.2em] font-black">
                         <div className="flex items-center gap-2">
                             <span className="text-primary/60">{dict.dashboard.node}:</span>
@@ -109,8 +104,8 @@ export default function DashboardPage() {
                             <span className="text-foreground border-b border-primary/20">{session?.user?.rank?.name}</span>
                         </div>
                     </div>
-                </div>
-
+                }
+            >
                 <div className="flex items-center gap-4 bg-primary/5 px-6 py-3 rounded-lg border border-primary/10 shadow-inner group transition-all hover:bg-primary/10 hover:border-primary/30">
                     <div className="relative">
                         <div className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse shadow-[0_0_12px_hsl(var(--primary)/0.6)]"></div>
@@ -121,7 +116,7 @@ export default function DashboardPage() {
                         <span className="text-9px font-bold text-muted-foreground uppercase tracking-widest mt-0.5">Stability: UNINTERRUPTED</span>
                     </div>
                 </div>
-            </header>
+            </PageHeader>
 
             <SeizureStats totalKg={seizureStats.total} userKg={seizureStats.user} dict={dict} />
 

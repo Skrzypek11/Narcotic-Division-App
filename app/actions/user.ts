@@ -63,6 +63,55 @@ export async function createUser(formData: FormData) {
     }
 }
 
+export async function deleteUser(id: string) {
+    const user = await getServerUser()
+    if (!user) return { success: false, error: "Unauthorized" }
+
+    // Prevent self-delete
+    if (user.id === id) return { success: false, error: "Cannot delete yourself" }
+
+    try {
+        const target = await prisma.user.findUnique({
+            where: { id },
+            include: { rank: { include: { systemRole: true } } }
+        })
+        if (!target) return { success: false, error: "User not found" }
+
+        // Root can delete anyone
+        if (user.isRoot) {
+            await prisma.user.delete({ where: { id } })
+            revalidatePath("/admin/users")
+            return { success: true }
+        }
+
+        // Admin (90+) logic
+        const accessLevel = user.accessLevel
+        if (accessLevel >= 90) {
+            // Can only delete if target level is lower
+            // Safely handle missing systemRole (defaults to 0)
+            const targetLevel = target.rank?.systemRole?.level || 0
+
+            // Cannot delete other admins (>=90)
+            if (targetLevel >= 90) {
+                return { success: false, error: "Cannot delete other Administrators" }
+            }
+            // Cannot delete someone with equal or higher level (e.g. if we have granular admin levels)
+            if (targetLevel >= accessLevel) {
+                return { success: false, error: "Insufficient privileges to delete this user" }
+            }
+
+            await prisma.user.delete({ where: { id } })
+            revalidatePath("/admin/users")
+            return { success: true }
+        }
+
+        return { success: false, error: "Administrative privileges required" }
+    } catch (error) {
+        console.error("Delete User Error:", error)
+        return { success: false, error: "Failed to delete user" }
+    }
+}
+
 export async function getUsers() {
     const user = await getServerUser()
     if (!user) return []
@@ -98,10 +147,13 @@ export async function getOfficerProfile(userId: string) {
         if (!user) return null
 
         // Get stats using Prisma Client instead of raw SQL
-        const [reportsAuthored, reportsCoAuthored, activeCases, closedCases] = await Promise.all([
+        const [reportsAuthored, reportsCoAuthored, confiscatedGrams, closedCases] = await Promise.all([
             prisma.report.count({ where: { authorId: userId } }),
             prisma.report.count({ where: { coAuthors: { some: { id: userId } } } }),
-            prisma.caseModel.count({ where: { leadInvestigatorId: userId, status: { not: 'CLOSED' } } }),
+            prisma.confiscation.aggregate({
+                where: { officerId: userId, status: 'ACTIVE' },
+                _sum: { quantity: true }
+            }),
             prisma.caseModel.count({ where: { leadInvestigatorId: userId, status: 'CLOSED' } }),
         ])
 
@@ -110,7 +162,7 @@ export async function getOfficerProfile(userId: string) {
             stats: {
                 reportsAuthored,
                 reportsCoAuthored,
-                activeCases,
+                confiscatedWeight: confiscatedGrams._sum.quantity || 0,
                 closedCases,
             }
         }

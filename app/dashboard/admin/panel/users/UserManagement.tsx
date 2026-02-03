@@ -373,6 +373,22 @@ export default function UserManagement({ users, ranks, roles, currentUser }: Use
                                         <button onClick={() => setEditingUser(user)} className="p-2 text-muted-foreground hover:text-primary transition-colors hover:bg-primary/10 rounded">
                                             <Edit size={16} />
                                         </button>
+                                        <button
+                                            onClick={async () => {
+                                                if (confirm(`Authorize removal of asset ${user.rpName}? This action is logged.`)) {
+                                                    const { deleteUser } = await import("@/app/actions/user")
+                                                    const res = await deleteUser(user.id)
+                                                    if (res.success) {
+                                                        router.refresh()
+                                                    } else {
+                                                        alert(res.error)
+                                                    }
+                                                }
+                                            }}
+                                            className="p-2 text-muted-foreground hover:text-destructive transition-colors hover:bg-destructive/10 rounded"
+                                        >
+                                            <X size={16} />
+                                        </button>
                                     </td>
                                 </tr>
                             ))}

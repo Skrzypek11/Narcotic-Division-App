@@ -1,7 +1,6 @@
-"use client"
-
+import { useState } from "react"
 import { useTranslation } from "@/lib/i18n"
-import { Shield, BadgeCheck, Phone, Mail, Calendar, Activity, BookOpen, FileText, Briefcase, User2 } from "lucide-react"
+import { Shield, BadgeCheck, Phone, Mail, Calendar, Activity, BookOpen, FileText, Briefcase, User2, Check, Copy } from "lucide-react"
 
 interface ProfileViewProps {
     profile: any
@@ -11,6 +10,15 @@ interface ProfileViewProps {
 
 export default function ProfileView({ profile, isSelf, isAdmin }: ProfileViewProps) {
     const { dict } = useTranslation()
+    const [copied, setCopied] = useState(false)
+
+    const handleCopyPhone = () => {
+        if (profile.phoneNumber) {
+            navigator.clipboard.writeText(profile.phoneNumber)
+            setCopied(true)
+            setTimeout(() => setCopied(false), 2000)
+        }
+    }
 
     const getStatusColor = (status: string) => {
         switch (status) {
@@ -25,99 +33,97 @@ export default function ProfileView({ profile, isSelf, isAdmin }: ProfileViewPro
 
 
     return (
-        <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            {/* Top Identity Block */}
-            <div className="flex flex-col items-center text-center space-y-6">
-                <div className="relative group">
-                    <div className="w-32 h-32 bg-muted border-2 border-primary/20 overflow-hidden rounded-lg shadow-2xl transition-transform duration-300 group-hover:scale-105">
+        <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            {/* Top Identity Block - Compact */}
+            <div className="flex items-center gap-6">
+                <div className="relative group shrink-0">
+                    <div className="w-24 h-24 bg-muted border-2 border-primary/20 overflow-hidden rounded-lg shadow-2xl transition-transform duration-300 group-hover:scale-105">
                         {profile.avatarUrl ? (
                             <img src={profile.avatarUrl} alt="" className="w-full h-full object-cover" />
                         ) : (
                             <div className="w-full h-full flex items-center justify-center bg-primary/5">
-                                <User2 size={48} className="text-primary/20" />
+                                <User2 size={32} className="text-primary/20" />
                             </div>
                         )}
                     </div>
-                    <div className="absolute -bottom-2 left-1/2 -translate-x-1/2">
-                        <span className={`flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0D0F0F] border border-border/50 text-[9px] font-black uppercase tracking-widest ${getStatusColor(profile.status)} shadow-lg`}>
-                            <span className="w-2 h-2 rounded-full bg-current shadow-[0_0_8px_currentColor]" />
+                </div>
+
+                <div className="space-y-1.5 flex-1">
+                    <div className="flex items-center justify-between">
+                        <h1 className="text-2xl font-black uppercase tracking-tighter leading-none text-foreground">{profile.rpName}</h1>
+                        <span className={`flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#0D0F0F] border border-border/50 text-[9px] font-black uppercase tracking-widest ${getStatusColor(profile.status)} shadow-sm`}>
+                            <span className="w-1.5 h-1.5 rounded-full bg-current shadow-[0_0_8px_currentColor]" />
                             {profile.status}
                         </span>
                     </div>
-                </div>
 
-                <div className="space-y-2">
-                    <h1 className="text-3xl font-black uppercase tracking-tighter leading-none text-foreground">{profile.rpName}</h1>
-                    <div className="flex items-center justify-center gap-4 text-[10px] font-black uppercase tracking-[.3em] text-primary/80">
-                        <span className="flex items-center gap-1.5">
-                            <BadgeCheck size={14} /> {profile.badgeNumber}
+                    <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-[.2em] text-primary/80">
+                        <span className="flex items-center gap-1.5 bg-primary/10 px-2 py-1 rounded">
+                            <BadgeCheck size={12} /> {profile.badgeNumber}
                         </span>
-                        <div className="w-1 h-1 rounded-full bg-border" />
-                        <span className="flex items-center gap-1.5">
-                            <Shield size={14} /> {profile.rank?.name}
+                        <span className="flex items-center gap-1.5 bg-primary/10 px-2 py-1 rounded">
+                            <Shield size={12} /> {profile.rank?.name}
                         </span>
                     </div>
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10">
-                {/* Section: Contact */}
-                <section className="space-y-2">
-                    <SectionHeader title="Dane kontaktowe" />
-                    <div className="space-y-1">
-                        <InfoItem label="Telefon" value={profile.phoneNumber} icon={Phone} />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                {/* Single Section: Personnel Details */}
+                <section className="col-span-1 md:col-span-2 space-y-2">
+                    <SectionHeader title="Dane Personalne" />
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-1">
+                        <InfoItem
+                            label="Telefon"
+                            value={profile.phoneNumber}
+                            icon={copied ? Check : Phone}
+                            onClick={handleCopyPhone}
+                            isActionable
+                            highlight={copied}
+                        />
                         <InfoItem label="Email" value={profile.email} icon={Mail} />
-                    </div>
-                </section>
-
-                {/* Section: Assignment */}
-                <section className="space-y-2">
-                    <SectionHeader title="Przydział / Jednostka / Role" />
-                    <div className="space-y-1">
-                        <InfoItem label="Jednostka" value={profile.unitAssignment || "Unassigned"} icon={Activity} />
                         <InfoItem label="Data dołączenia" value={new Date(profile.createdAt).toLocaleDateString()} icon={Calendar} />
-                        <InfoItem label="Ostatnia aktywność" value={profile.lastActive ? new Date(profile.lastActive).toLocaleString() : "Recently"} icon={Shield} />
                     </div>
                 </section>
 
                 {/* Section: Activity */}
-                <section className="md:col-span-2 space-y-4">
+                <section className="col-span-1 md:col-span-2 space-y-2">
                     <SectionHeader title="Aktywność Operacyjna" />
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                         {[
                             { label: "Raporty napisane", value: profile.stats?.reportsAuthored ?? 0, icon: FileText },
                             { label: "Współautorstwo", value: profile.stats?.reportsCoAuthored ?? 0, icon: BookOpen },
-                            { label: "Aktywne sprawy", value: profile.stats?.activeCases ?? 0, icon: Briefcase },
+                            { label: "Konfiskaty", value: `${((profile.stats?.confiscatedWeight ?? 0) / 1000).toFixed(2)}kg`, icon: Briefcase },
                             { label: "Zamknięte sprawy", value: profile.stats?.closedCases ?? 0, icon: Activity },
                         ].map((stat, i) => (
-                            <div key={i} className="p-4 bg-white/[0.02] border border-white/[0.05] rounded-lg flex flex-col items-center text-center gap-2 group hover:border-primary/20 transition-all">
-                                <stat.icon size={18} className="text-primary/30 group-hover:text-primary transition-colors" />
-                                <div className="text-2xl font-black text-foreground">{stat.value}</div>
-                                <div className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">{stat.label}</div>
+                            <div key={i} className="p-3 bg-white/[0.02] border border-white/[0.05] rounded-lg flex flex-col items-center justify-center gap-1.5 group hover:border-primary/20 transition-all text-center">
+                                <stat.icon size={14} className="text-primary/30 group-hover:text-primary transition-colors" />
+                                <div className="text-lg font-black text-foreground leading-none">{stat.value}</div>
+                                <div className="text-[8px] font-black uppercase tracking-widest text-muted-foreground leading-tight">{stat.label}</div>
                             </div>
                         ))}
                     </div>
                 </section>
 
-                {/* Optional Notes & Certs */}
+                {/* Optional Notes & Certs - Condensed */}
                 {(profile.certifications || profile.notes) && (
-                    <section className="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8 pt-4">
+                    <section className="col-span-1 md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
                         {profile.certifications && (
-                            <div className="space-y-3">
+                            <div className="space-y-2">
                                 <h4 className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60 flex items-center gap-2">
-                                    <BadgeCheck size={12} /> Certyfikaty i Szkolenia
+                                    <BadgeCheck size={12} /> Certyfikaty
                                 </h4>
-                                <div className="p-4 bg-white/[0.02] border border-white/[0.05] rounded italic text-xs text-muted-foreground/80 leading-relaxed">
+                                <div className="p-3 bg-white/[0.02] border border-white/[0.05] rounded italic text-[11px] text-muted-foreground/80 leading-relaxed line-clamp-3">
                                     {profile.certifications}
                                 </div>
                             </div>
                         )}
                         {profile.notes && (
-                            <div className="space-y-3">
+                            <div className="space-y-2">
                                 <h4 className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60 flex items-center gap-2">
-                                    <FileText size={12} /> Notatki Służbowe
+                                    <FileText size={12} /> Notatki
                                 </h4>
-                                <div className="p-4 bg-white/[0.02] border border-white/[0.05] rounded italic text-xs text-muted-foreground/80 leading-relaxed">
+                                <div className="p-3 bg-white/[0.02] border border-white/[0.05] rounded italic text-[11px] text-muted-foreground/80 leading-relaxed line-clamp-3">
                                     {profile.notes}
                                 </div>
                             </div>
@@ -130,18 +136,35 @@ export default function ProfileView({ profile, isSelf, isAdmin }: ProfileViewPro
 }
 
 const SectionHeader = ({ title }: { title: string }) => (
-    <div className="flex items-center gap-4 mb-4">
-        <h3 className="text-[11px] font-black uppercase tracking-[.3em] text-primary/60 whitespace-nowrap">{title}</h3>
-        <div className="h-px w-full bg-gradient-to-r from-primary/20 to-transparent" />
+    <div className="flex items-center gap-4 mb-2">
+        <div className="w-1 h-3 bg-primary/40 rounded-full" />
+        <h3 className="text-[10px] font-black uppercase tracking-[.2em] text-primary/60 whitespace-nowrap">{title}</h3>
+        <div className="h-px w-full bg-gradient-to-r from-primary/10 to-transparent" />
     </div>
 )
 
-const InfoItem = ({ label, value, icon: Icon }: { label: string, value: string | undefined | null, icon: React.ElementType }) => (
-    <div className="flex items-center justify-between py-2 border-b border-white/[0.03] last:border-0 group">
-        <div className="flex items-center gap-3">
-            <Icon size={14} className="text-muted-foreground/50 group-hover:text-primary transition-colors" />
-            <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{label}</span>
+interface InfoItemProps {
+    label: string
+    value: string | undefined | null
+    icon: React.ElementType
+    onClick?: () => void
+    isActionable?: boolean
+    highlight?: boolean
+}
+
+const InfoItem = ({ label, value, icon: Icon, onClick, isActionable, highlight }: InfoItemProps) => (
+    <div
+        onClick={isActionable ? onClick : undefined}
+        className={`flex items-center justify-between py-1.5 border-b border-white/[0.03] last:border-0 group px-2 rounded transition-all ${isActionable ? 'cursor-pointer hover:bg-white/[0.04] active:scale-[0.99] hover:border-primary/20' : 'hover:bg-white/[0.02]'}`}
+    >
+        <div className="flex items-center gap-2">
+            <Icon size={12} className={`${highlight ? 'text-green-500' : 'text-muted-foreground/40 group-hover:text-primary'} transition-colors`} />
+            <span className={`text-[9px] font-bold uppercase tracking-widest ${highlight ? 'text-green-500' : 'text-muted-foreground'} transition-colors`}>{label}</span>
         </div>
-        <span className="text-[11px] font-black uppercase tracking-tight text-foreground">{value || "---"}</span>
+        <div className="flex items-center gap-2">
+            <span className={`text-[10px] font-black uppercase tracking-tight ${highlight ? 'text-green-500' : 'text-foreground'} transition-colors`}>{value || "---"}</span>
+            {isActionable && !highlight && <Copy size={10} className="text-muted-foreground/0 group-hover:text-muted-foreground/50 transition-colors" />}
+            {highlight && <Check size={10} className="text-green-500" />}
+        </div>
     </div>
 )
