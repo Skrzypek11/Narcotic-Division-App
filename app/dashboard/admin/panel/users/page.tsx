@@ -22,5 +22,5 @@ export default async function AdminUsersPage() {
         getSystemRoles()
     ])
 
-    return <UserManagement users={users} ranks={ranks} roles={roles} currentUser={session?.user} />
+    return <UserManagement users={users} ranks={ranks} roles={roles} currentUser={session!.user} />
 }

@@ -43,7 +43,7 @@ export default function UserManagement({ users, ranks, roles, currentUser }: Use
         // @ts-ignore - isRoot is boolean, FormData is string/null
         data.isRoot = formData.get('isRoot') === 'on'
 
-        const res = await updateOfficerProfile(editingUser.id, data)
+        const res = await updateOfficerProfile(editingUser.id, data as any)
         setLoading(false)
 
         if (res.success) {

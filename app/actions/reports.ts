@@ -232,7 +232,7 @@ export async function deleteReport(id: string) {
     }
 }
 
-export async function reviewReport(id: string, action: 'approve' | 'reject') {
+export async function reviewReport(id: string, action: 'approve' | 'reject', rejectionReason?: string) {
     const user = await getServerUser()
     if (!user) return { success: false, error: "Unauthorized" }
 

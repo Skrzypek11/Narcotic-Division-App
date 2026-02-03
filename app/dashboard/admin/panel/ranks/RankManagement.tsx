@@ -384,7 +384,7 @@ export default function RankManagement({ ranks, systemRoles, isRoot, userAccessL
                                                 <td className="data-table-td font-mono text-muted-foreground">{rank.order.toString().padStart(2, '0')}</td>
                                                 <td className="data-table-td"><span className="text-small font-black uppercase text-foreground">{rank.name}</span></td>
                                                 <td className="data-table-td">
-                                                    <span className={`status-badge ${rank.systemRole?.level >= 90 ? "status-badge-approved" : "status-badge-draft"}`}>
+                                                    <span className={`status-badge ${(rank.systemRole?.level || 0) >= 90 ? "status-badge-approved" : "status-badge-draft"}`}>
                                                         {rank.systemRole?.name || "None"}
                                                     </span>
                                                 </td>

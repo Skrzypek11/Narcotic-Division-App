@@ -164,12 +164,12 @@ function CreateReportContent() {
                 mapData: {
                     markers: markers,
                     shapes: shapes
-                },
-                legend: legend,
+                } as any,
+                legend: legend as any,
                 evidence: {
                     photo: photos,
                     video: videos
-                },
+                } as any,
                 confiscationIds: linkedConfiscations.map(c => c.id)
             }
 
