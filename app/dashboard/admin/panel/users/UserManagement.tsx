@@ -1,3 +1,5 @@
+"use client"
+
 import { useState } from "react"
 import { createUser, updateOfficerProfile } from "@/app/actions/user"
 import { UserPlus, X, Shield, Activity, Users, Edit, Save, Lock } from "lucide-react"
