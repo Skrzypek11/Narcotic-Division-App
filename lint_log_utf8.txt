@@ -1,0 +1,1119 @@
+﻿
+> app-scaffold@0.1.0 lint
+> eslint
+
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\actions\confiscations.ts
+  50:14  warning  '_error' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\actions\rank.ts
+  69:14  warning  '_error' is defined but never used  @typescript-eslint/no-unused-vars
+  91:14  warning  '_error' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\actions\reports.ts
+  235:78  warning  '_rejectionReason' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\dashboard\admin\panel\drugs\page.tsx
+  26:9  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\dashboard\admin\panel\drugs\page.tsx:26:9
+  24 |
+  25 |     useEffect(() => {
+> 26 |         loadData()
+     |         ^^^^^^^^ Avoid calling setState() directly within an effect
+  27 |     }, [])
+  28 |
+  29 |     const handleAdd = async (e: React.FormEvent) => {  react-hooks/set-state-in-effect
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\dashboard\admin\panel\ranks\RankManagement.tsx
+   9:28  warning  'User' is defined but never used                         @typescript-eslint/no-unused-vars
+  39:11  warning  '_canAssignHighRole' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\dashboard\admin\panel\templates\page.tsx
+   14:19  warning  'session' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           @typescript-eslint/no-unused-vars
+   19:12  warning  '_loading' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          @typescript-eslint/no-unused-vars
+   31:9   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\dashboard\admin\panel\templates\page.tsx:31:9
+  29 |
+  30 |     useEffect(() => {
+> 31 |         fetchTemplates()
+     |         ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  32 |     }, [])
+  33 |
+  34 |     const handleCreate = () => {  react-hooks/set-state-in-effect
+  106:54  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               @typescript-eslint/no-explicit-any
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\dashboard\admin\panel\users\UserManagement.tsx
+   36:13  error    Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free                                                                                                                                                                      @typescript-eslint/ban-ts-comment
+   41:9   error    Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free                                                                                                                                                                      @typescript-eslint/ban-ts-comment
+  329:49  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\dashboard\announcements\page.tsx
+   10:31  warning  'Users' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            @typescript-eslint/no-unused-vars
+   16:56  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-explicit-any
+   18:70  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-explicit-any
+   21:44  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-explicit-any
+   23:12  warning  'showReadersList' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         @typescript-eslint/no-unused-vars
+   23:29  warning  'setShowReadersList' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-unused-vars
+   33:9   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\dashboard\announcements\page.tsx:33:9
+  31 |
+  32 |     useEffect(() => {
+> 33 |         fetchAnnouncements()
+     |         ^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  34 |     }, [fetchAnnouncements])
+  35 |
+  36 |     const handleMarkAsRead = async (id: string) => {  react-hooks/set-state-in-effect
+  245:70  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-explicit-any
+  322:62  warning  'session' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          @typescript-eslint/no-unused-vars
+  322:73  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-explicit-any
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\dashboard\cases\[id]\page.tsx
+  12:46  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\dashboard\cases\[id]\review\page.tsx
+   7:10  warning  'Case' is defined but never used          @typescript-eslint/no-unused-vars
+  18:46  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  20:42  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\dashboard\cases\create\page.tsx
+   3:20  warning  'use' is defined but never used           @typescript-eslint/no-unused-vars
+  25:52  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  39:43  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\dashboard\cases\page.tsx
+  14:19  warning  'session' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  16:40  error    Unexpected any. Specify a different type      @typescript-eslint/no-explicit-any
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\dashboard\confiscations\create\page.tsx
+   9:36  warning  'AlertTriangle' is defined but never used  @typescript-eslint/no-unused-vars
+  24:48  error    Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+  28:54  error    Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+  29:58  error    Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\dashboard\confiscations\page.tsx
+   7:31  warning  'FileText' is defined but never used      @typescript-eslint/no-unused-vars
+  11:56  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  87:79  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\dashboard\kompendium\page.tsx
+   19:38  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+   22:52  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+   40:9   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\dashboard\kompendium\page.tsx:40:9
+  38 |
+  39 |     useEffect(() => {
+> 40 |         fetchData()
+     |         ^^^^^^^^^ Avoid calling setState() directly within an effect
+  41 |     }, [fetchData])
+  42 |
+  43 |     const filteredDocs = docs.filter(doc =>  react-hooks/set-state-in-effect
+  269:47  warning  'dict' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-unused-vars
+  269:53  warning  'session' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   @typescript-eslint/no-unused-vars
+  269:64  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\dashboard\page.tsx
+    8:11   warning  'ChevronRight' is defined but never used                         @typescript-eslint/no-unused-vars
+   33:56   error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  318:131  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  318:149  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\dashboard\reports\[id]\page.tsx
+  11:19  warning  'session' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  12:42  error    Unexpected any. Specify a different type      @typescript-eslint/no-explicit-any
+  23:53  error    Unexpected any. Specify a different type      @typescript-eslint/no-explicit-any
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\dashboard\reports\[id]\review\page.tsx
+  40:46  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  42:39  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  44:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  47:47  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  47:71  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\dashboard\reports\create\page.tsx
+   3:41  warning  'use' is defined but never used            @typescript-eslint/no-unused-vars
+   7:35  warning  'AlertTriangle' is defined but never used  @typescript-eslint/no-unused-vars
+  53:68  error    Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+  69:55  error    Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+  72:48  error    Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+  75:55  error    Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+  76:57  error    Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+  79:68  error    Unexpected any. Specify a different type   @typescript-eslint/no-explicit-any
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\dashboard\reports\page.tsx
+   6:26  warning  'Search' is defined but never used                   @typescript-eslint/no-unused-vars
+   6:39  warning  'Download' is defined but never used                 @typescript-eslint/no-unused-vars
+  12:19  warning  'session' is assigned a value but never used         @typescript-eslint/no-unused-vars
+  21:55  error    Unexpected any. Specify a different type             @typescript-eslint/no-explicit-any
+  27:64  error    Unexpected any. Specify a different type             @typescript-eslint/no-explicit-any
+  59:11  warning  'getStatusStyle' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\dashboard\roster\page.tsx
+  13:50  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\dashboard\settings\page.tsx
+  7:10  warning  'User' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\app\login\page.tsx
+  13:5   warning  'Shield' is defined but never used                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+  14:5   warning  'Terminal' is defined but never used                                                                                                                                                                                                                                                     @typescript-eslint/no-unused-vars
+  15:5   warning  'Activity' is defined but never used                                                                                                                                                                                                                                                     @typescript-eslint/no-unused-vars
+  55:18  warning  'err' is defined but never used                                                                                                                                                                                                                                                          @typescript-eslint/no-unused-vars
+  79:29  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\Sidebar.tsx
+   43:9   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\Sidebar.tsx:43:9
+  41 |     // Close sidebar on route change (mobile)
+  42 |     useEffect(() => {
+> 43 |         setIsMobileOpen(false)
+     |         ^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  44 |     }, [pathname])
+  45 |
+  46 |     const links = [  react-hooks/set-state-in-effect
+  100:25  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          @next/next/no-img-element
+  196:33  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          @next/next/no-img-element
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\cases\CaseForm.tsx
+   7:10   warning  'LinkedReport' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-unused-vars
+  13:19   error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  14:22   error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  24:103  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  25:56   error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  30:62   error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  35:38   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\cases\CaseForm.tsx:35:38
+  33 |     useEffect(() => {
+  34 |         if (!initialData && session?.user) {
+> 35 |             if (!leadInvestigatorId) setLeadInvestigatorId(session.user.id)
+     |                                      ^^^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  36 |             if (!leadInvestigatorName) setLeadInvestigatorName(session.user.name || "")
+  37 |         }
+  38 |     }, [session, initialData, leadInvestigatorId, leadInvestigatorName])  react-hooks/set-state-in-effect
+  54:32   error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\dashboard\SeizureStats.tsx
+  6:11  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\profile\ProfileEdit.tsx
+   9:14  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  19:40  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  82:25  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\profile\ProfilePanel.tsx
+  16:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\profile\ProfileView.tsx
+    7:14  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            @typescript-eslint/no-explicit-any
+   12:48  warning  'isSelf' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  @typescript-eslint/no-unused-vars
+   12:56  warning  'isAdmin' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-unused-vars
+   13:13  warning  'dict' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           @typescript-eslint/no-unused-vars
+   32:53  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            @typescript-eslint/no-explicit-any
+   49:29  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             @next/next/no-img-element
+   81:22  error    Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\profile\ProfileView.tsx:81:22
+  79 |                 {/* Section: Contact */}
+  80 |                 <section className="space-y-2">
+> 81 |                     <SectionHeader title="Dane kontaktowe" />
+     |                      ^^^^^^^^^^^^^ This component is created during render
+  82 |                     <div className="space-y-1">
+  83 |                         <InfoItem label="Telefon" value={profile.phoneNumber} icon={Phone} />
+  84 |                         <InfoItem label="Email" value={profile.email} icon={Mail} />
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\profile\ProfileView.tsx:25:27
+  23 |     }
+  24 |
+> 25 |     const SectionHeader = ({ title }: { title: string }) => (
+     |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 26 |         <div className="flex items-center gap-4 mb-4">
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 27 |             <h3 className="text-[11px] font-black uppercase tracking-[.3em] text-primary/60 whitespace-nowrap">{title}</h3>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 28 |             <div className="h-px w-full bg-gradient-to-r from-primary/20 to-transparent" />
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 29 |         </div>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 30 |     )
+     | ^^^^^^ The component is created during render here
+  31 |
+  32 |     const InfoItem = ({ label, value, icon: Icon }: any) => (
+  33 |         <div className="flex items-center justify-between py-2 border-b border-white/[0.03] last:border-0 group">                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                react-hooks/static-components
+   83:26  error    Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\profile\ProfileView.tsx:83:26
+  81 |                     <SectionHeader title="Dane kontaktowe" />
+  82 |                     <div className="space-y-1">
+> 83 |                         <InfoItem label="Telefon" value={profile.phoneNumber} icon={Phone} />
+     |                          ^^^^^^^^ This component is created during render
+  84 |                         <InfoItem label="Email" value={profile.email} icon={Mail} />
+  85 |                     </div>
+  86 |                 </section>
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\profile\ProfileView.tsx:32:22
+  30 |     )
+  31 |
+> 32 |     const InfoItem = ({ label, value, icon: Icon }: any) => (
+     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 33 |         <div className="flex items-center justify-between py-2 border-b border-white/[0.03] last:border-0 group">
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 34 |             <div className="flex items-center gap-3">
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 35 |                 <Icon size={14} className="text-muted-foreground/50 group-hover:text-primary transition-colors" />
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 36 |                 <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{label}</span>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 37 |             </div>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 38 |             <span className="text-[11px] font-black uppercase tracking-tight text-foreground">{value || "---"}</span>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 39 |         </div>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 40 |     )
+     | ^^^^^^ The component is created during render here
+  41 |
+  42 |     return (
+  43 |         <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500">                                                                                                                                                                                                                                   react-hooks/static-components
+   84:26  error    Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\profile\ProfileView.tsx:84:26
+  82 |                     <div className="space-y-1">
+  83 |                         <InfoItem label="Telefon" value={profile.phoneNumber} icon={Phone} />
+> 84 |                         <InfoItem label="Email" value={profile.email} icon={Mail} />
+     |                          ^^^^^^^^ This component is created during render
+  85 |                     </div>
+  86 |                 </section>
+  87 |
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\profile\ProfileView.tsx:32:22
+  30 |     )
+  31 |
+> 32 |     const InfoItem = ({ label, value, icon: Icon }: any) => (
+     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 33 |         <div className="flex items-center justify-between py-2 border-b border-white/[0.03] last:border-0 group">
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 34 |             <div className="flex items-center gap-3">
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 35 |                 <Icon size={14} className="text-muted-foreground/50 group-hover:text-primary transition-colors" />
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 36 |                 <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{label}</span>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 37 |             </div>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 38 |             <span className="text-[11px] font-black uppercase tracking-tight text-foreground">{value || "---"}</span>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 39 |         </div>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 40 |     )
+     | ^^^^^^ The component is created during render here
+  41 |
+  42 |     return (
+  43 |         <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500">                                                                                                                                                                                                                                                                                                 react-hooks/static-components
+   90:22  error    Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\profile\ProfileView.tsx:90:22
+  88 |                 {/* Section: Assignment */}
+  89 |                 <section className="space-y-2">
+> 90 |                     <SectionHeader title="Przydzia┼é / Jednostka / Role" />
+     |                      ^^^^^^^^^^^^^ This component is created during render
+  91 |                     <div className="space-y-1">
+  92 |                         <InfoItem label="Jednostka" value={profile.unitAssignment || "Unassigned"} icon={Activity} />
+  93 |                         <InfoItem label="Data do┼é─ůczenia" value={new Date(profile.createdAt).toLocaleDateString()} icon={Calendar} />
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\profile\ProfileView.tsx:25:27
+  23 |     }
+  24 |
+> 25 |     const SectionHeader = ({ title }: { title: string }) => (
+     |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 26 |         <div className="flex items-center gap-4 mb-4">
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 27 |             <h3 className="text-[11px] font-black uppercase tracking-[.3em] text-primary/60 whitespace-nowrap">{title}</h3>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 28 |             <div className="h-px w-full bg-gradient-to-r from-primary/20 to-transparent" />
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 29 |         </div>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 30 |     )
+     | ^^^^^^ The component is created during render here
+  31 |
+  32 |     const InfoItem = ({ label, value, icon: Icon }: any) => (
+  33 |         <div className="flex items-center justify-between py-2 border-b border-white/[0.03] last:border-0 group">                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       react-hooks/static-components
+   92:26  error    Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\profile\ProfileView.tsx:92:26
+  90 |                     <SectionHeader title="Przydzia┼é / Jednostka / Role" />
+  91 |                     <div className="space-y-1">
+> 92 |                         <InfoItem label="Jednostka" value={profile.unitAssignment || "Unassigned"} icon={Activity} />
+     |                          ^^^^^^^^ This component is created during render
+  93 |                         <InfoItem label="Data do┼é─ůczenia" value={new Date(profile.createdAt).toLocaleDateString()} icon={Calendar} />
+  94 |                         <InfoItem label="Ostatnia aktywno┼Ť─ç" value={profile.lastActive ? new Date(profile.lastActive).toLocaleString() : "Recently"} icon={Shield} />
+  95 |                     </div>
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\profile\ProfileView.tsx:32:22
+  30 |     )
+  31 |
+> 32 |     const InfoItem = ({ label, value, icon: Icon }: any) => (
+     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 33 |         <div className="flex items-center justify-between py-2 border-b border-white/[0.03] last:border-0 group">
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 34 |             <div className="flex items-center gap-3">
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 35 |                 <Icon size={14} className="text-muted-foreground/50 group-hover:text-primary transition-colors" />
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 36 |                 <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{label}</span>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 37 |             </div>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 38 |             <span className="text-[11px] font-black uppercase tracking-tight text-foreground">{value || "---"}</span>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 39 |         </div>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 40 |     )
+     | ^^^^^^ The component is created during render here
+  41 |
+  42 |     return (
+  43 |         <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500">  react-hooks/static-components
+   93:26  error    Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\profile\ProfileView.tsx:93:26
+  91 |                     <div className="space-y-1">
+  92 |                         <InfoItem label="Jednostka" value={profile.unitAssignment || "Unassigned"} icon={Activity} />
+> 93 |                         <InfoItem label="Data do┼é─ůczenia" value={new Date(profile.createdAt).toLocaleDateString()} icon={Calendar} />
+     |                          ^^^^^^^^ This component is created during render
+  94 |                         <InfoItem label="Ostatnia aktywno┼Ť─ç" value={profile.lastActive ? new Date(profile.lastActive).toLocaleString() : "Recently"} icon={Shield} />
+  95 |                     </div>
+  96 |                 </section>
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\profile\ProfileView.tsx:32:22
+  30 |     )
+  31 |
+> 32 |     const InfoItem = ({ label, value, icon: Icon }: any) => (
+     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 33 |         <div className="flex items-center justify-between py-2 border-b border-white/[0.03] last:border-0 group">
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 34 |             <div className="flex items-center gap-3">
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 35 |                 <Icon size={14} className="text-muted-foreground/50 group-hover:text-primary transition-colors" />
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 36 |                 <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{label}</span>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 37 |             </div>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 38 |             <span className="text-[11px] font-black uppercase tracking-tight text-foreground">{value || "---"}</span>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 39 |         </div>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 40 |     )
+     | ^^^^^^ The component is created during render here
+  41 |
+  42 |     return (
+  43 |         <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500">                                                  react-hooks/static-components
+   94:26  error    Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\profile\ProfileView.tsx:94:26
+  92 |                         <InfoItem label="Jednostka" value={profile.unitAssignment || "Unassigned"} icon={Activity} />
+  93 |                         <InfoItem label="Data do┼é─ůczenia" value={new Date(profile.createdAt).toLocaleDateString()} icon={Calendar} />
+> 94 |                         <InfoItem label="Ostatnia aktywno┼Ť─ç" value={profile.lastActive ? new Date(profile.lastActive).toLocaleString() : "Recently"} icon={Shield} />
+     |                          ^^^^^^^^ This component is created during render
+  95 |                     </div>
+  96 |                 </section>
+  97 |
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\profile\ProfileView.tsx:32:22
+  30 |     )
+  31 |
+> 32 |     const InfoItem = ({ label, value, icon: Icon }: any) => (
+     |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 33 |         <div className="flex items-center justify-between py-2 border-b border-white/[0.03] last:border-0 group">
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 34 |             <div className="flex items-center gap-3">
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 35 |                 <Icon size={14} className="text-muted-foreground/50 group-hover:text-primary transition-colors" />
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 36 |                 <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{label}</span>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 37 |             </div>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 38 |             <span className="text-[11px] font-black uppercase tracking-tight text-foreground">{value || "---"}</span>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 39 |         </div>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 40 |     )
+     | ^^^^^^ The component is created during render here
+  41 |
+  42 |     return (
+  43 |         <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500">                                                                                                  react-hooks/static-components
+  100:22  error    Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\profile\ProfileView.tsx:100:22
+   98 |                 {/* Section: Activity */}
+   99 |                 <section className="md:col-span-2 space-y-4">
+> 100 |                     <SectionHeader title="Aktywno┼Ť─ç Operacyjna" />
+      |                      ^^^^^^^^^^^^^ This component is created during render
+  101 |                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+  102 |                         {[
+  103 |                             { label: "Raporty napisane", value: profile.stats?.reportsAuthored ?? 0, icon: FileText },
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\profile\ProfileView.tsx:25:27
+  23 |     }
+  24 |
+> 25 |     const SectionHeader = ({ title }: { title: string }) => (
+     |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 26 |         <div className="flex items-center gap-4 mb-4">
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 27 |             <h3 className="text-[11px] font-black uppercase tracking-[.3em] text-primary/60 whitespace-nowrap">{title}</h3>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 28 |             <div className="h-px w-full bg-gradient-to-r from-primary/20 to-transparent" />
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 29 |         </div>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 30 |     )
+     | ^^^^^^ The component is created during render here
+  31 |
+  32 |     const InfoItem = ({ label, value, icon: Icon }: any) => (
+  33 |         <div className="flex items-center justify-between py-2 border-b border-white/[0.03] last:border-0 group">                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         react-hooks/static-components
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\reports\CoAuthorSelect.tsx
+  35:55  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\reports\ConfiscationLinker.tsx
+   9:26  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  10:29  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  19:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\reports\EvidenceManager.tsx
+    4:46  warning  'Upload' is defined but never used                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+    4:62  warning  'LinkIcon' is defined but never used                                                                                                                                                                                                                                                     @typescript-eslint/no-unused-vars
+    6:10  warning  'Input' is defined but never used                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+   39:55  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  139:41  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  148:49  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                                                                                                                                                          react/no-unescaped-entities
+  148:63  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                                                                                                                                                          react/no-unescaped-entities
+  223:49  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                                                                                                                                                          react/no-unescaped-entities
+  223:63  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                                                                                                                                                          react/no-unescaped-entities
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\reports\PhotoEvidenceModal.tsx
+    9:24  warning  'Users' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             @typescript-eslint/no-unused-vars
+    9:64  warning  'X' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-unused-vars
+   53:55  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-explicit-any
+   84:13  error    Error: Cannot access variable before it is declared
+
+`resetForm` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\reports\PhotoEvidenceModal.tsx:84:13
+  82 |             setPreviewUrl(initialData.fileUrl)
+  83 |         } else {
+> 84 |             resetForm()
+     |             ^^^^^^^^^ `resetForm` accessed before it is declared
+  85 |         }
+  86 |     }, [initialData, isOpen])
+  87 |
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\reports\PhotoEvidenceModal.tsx:88:5
+   86 |     }, [initialData, isOpen])
+   87 |
+>  88 |     const resetForm = () => {
+      |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+>  89 |         setTitle("")
+      | ^^^^^^^^^^^^^^^^^^^^
+>  90 |         setDescription("")
+      ÔÇŽ
+      | ^^^^^^^^^^^^^^^^^^^^
+> 101 |         setPreviewUrl(null)
+      | ^^^^^^^^^^^^^^^^^^^^
+> 102 |     }
+      | ^^^^^^ `resetForm` is declared here
+  103 |
+  104 |     const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  105 |         if (e.target.files && e.target.files[0]) {  react-hooks/immutability
+  282:37  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @next/next/no-img-element
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\reports\ReportView.tsx
+    8:43  warning  'Users' is defined but never used                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+   11:10  warning  'ReportStore' is defined but never used                                                                                                                                                                                                                                                  @typescript-eslint/no-unused-vars
+   38:20  warning  'setReport' is assigned a value but never used                                                                                                                                                                                                                                           @typescript-eslint/no-unused-vars
+   49:70  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  217:61  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  399:64  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  399:89  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  411:63  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  411:88  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\reports\SceneMap.tsx
+   13:5   error    A `require()` style import is forbidden                                                                                                                                                                                                                               @typescript-eslint/no-require-imports
+  129:22  error    Unexpected any. Specify a different type                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+  134:46  error    Unexpected any. Specify a different type                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+  154:67  error    Unexpected any. Specify a different type                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+  181:8   warning  React Hook useEffect has missing dependencies: 'editable', 'onMarkerAdd', and 'onShapeAdd'. Either include them or remove the dependency array. If 'onShapeAdd' changes too often, find the parent component that defines it and wrap that definition in useCallback  react-hooks/exhaustive-deps
+  192:61  error    Unexpected any. Specify a different type                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+  193:61  error    Unexpected any. Specify a different type                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+  222:8   warning  React Hook useEffect has a missing dependency: 'createIcon'. Either include it or remove the dependency array                                                                                                                                                         react-hooks/exhaustive-deps
+  243:69  error    Unexpected any. Specify a different type                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+  244:69  error    Unexpected any. Specify a different type                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+  290:8   warning  React Hook useEffect has a missing dependency: 'editable'. Either include it or remove the dependency array                                                                                                                                                           react-hooks/exhaustive-deps
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\reports\StaticMap.tsx
+    3:28  warning  'useEffect' is defined but never used                                                                                                                                                                                                                                                    @typescript-eslint/no-unused-vars
+    3:51  warning  'TouchEvent' is defined but never used                                                                                                                                                                                                                                                   @typescript-eslint/no-unused-vars
+  132:17  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\reports\TacticalLegend.tsx
+  3:10  warning  'Input' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\reports\VideoEvidenceModal.tsx
+   26:7   warning  'SOURCE_TYPES' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              @typescript-eslint/no-unused-vars
+   73:55  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  104:13  error    Error: Cannot access variable before it is declared
+
+`resetForm` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\reports\VideoEvidenceModal.tsx:104:13
+  102 |             setUrl(initialData.url)
+  103 |         } else {
+> 104 |             resetForm()
+      |             ^^^^^^^^^ `resetForm` accessed before it is declared
+  105 |         }
+  106 |     }, [initialData, isOpen])
+  107 |
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\reports\VideoEvidenceModal.tsx:108:5
+  106 |     }, [initialData, isOpen])
+  107 |
+> 108 |     const resetForm = () => {
+      |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+> 109 |         setTitle("")
+      | ^^^^^^^^^^^^^^^^^^^^
+> 110 |         setDescription("")
+      ÔÇŽ
+      | ^^^^^^^^^^^^^^^^^^^^
+> 121 |         setUrl("")
+      | ^^^^^^^^^^^^^^^^^^^^
+> 122 |     }
+      | ^^^^^^ `resetForm` is declared here
+  123 |
+  124 |     const handleSave = () => {
+  125 |         if (!title || !timestamp || !url || !sourceType) {  react-hooks/immutability
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\roster\RosterTable.tsx
+  138:45  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  236:49  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\settings\ThemeToggle.tsx
+  15:9  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\settings\ThemeToggle.tsx:15:9
+  13 |     // Avoid hydration mismatch
+  14 |     useEffect(() => {
+> 15 |         setMounted(true)
+     |         ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  16 |     }, [])
+  17 |
+  18 |     if (!mounted) return null  react-hooks/set-state-in-effect
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\shared\RichTextEditor.tsx
+   25:48  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   @typescript-eslint/no-explicit-any
+   81:64  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   @typescript-eslint/no-explicit-any
+   96:18  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\shared\RichTextEditor.tsx:96:18
+  94 |             {/* Toolbar */}
+  95 |             <div className="flex items-center gap-1 p-2 border-b border-border bg-card/60 overflow-x-auto">
+> 96 |                 <ToolbarButton onClick={() => editor.chain().focus().toggleBold().run()} isActive={editor.isActive('bold')} Icon={Bold} label="Bold" />
+     |                  ^^^^^^^^^^^^^ This component is created during render
+  97 |                 <ToolbarButton onClick={() => editor.chain().focus().toggleItalic().run()} isActive={editor.isActive('italic')} Icon={Italic} label="Italic" />
+  98 |                 <ToolbarButton onClick={() => editor.chain().focus().toggleUnderline().run()} isActive={editor.isActive('underline')} Icon={UnderIcon} label="Underline" />
+  99 |
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\shared\RichTextEditor.tsx:81:27
+  79 |     }
+  80 |
+> 81 |     const ToolbarButton = ({ onClick, isActive, Icon, label }: any) => (
+     |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 82 |         <button
+     | ^^^^^^^^^^^^^^^
+> 83 |             onClick={onClick}
+     | ^^^^^^^^^^^^^^^
+> 84 |             className={`p-1.5 rounded transition-colors ${isActive ? 'bg-primary/20 text-primary' : 'text-muted-foreground hover:text-foreground hover:bg-white/5'}`}
+     | ^^^^^^^^^^^^^^^
+> 85 |             title={label}
+     | ^^^^^^^^^^^^^^^
+> 86 |             type="button"
+     | ^^^^^^^^^^^^^^^
+> 87 |         >
+     | ^^^^^^^^^^^^^^^
+> 88 |             <Icon size={16} />
+     | ^^^^^^^^^^^^^^^
+> 89 |         </button>
+     | ^^^^^^^^^^^^^^^
+> 90 |     )
+     | ^^^^^^ The component is created during render here
+  91 |
+  92 |     return (
+  93 |         <div className="flex flex-col h-full border border-border rounded bg-card/30 backdrop-blur-sm overflow-hidden focus-within:ring-1 focus-within:ring-primary/50 transition-all">                                         react-hooks/static-components
+   97:18  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\shared\RichTextEditor.tsx:97:18
+   95 |             <div className="flex items-center gap-1 p-2 border-b border-border bg-card/60 overflow-x-auto">
+   96 |                 <ToolbarButton onClick={() => editor.chain().focus().toggleBold().run()} isActive={editor.isActive('bold')} Icon={Bold} label="Bold" />
+>  97 |                 <ToolbarButton onClick={() => editor.chain().focus().toggleItalic().run()} isActive={editor.isActive('italic')} Icon={Italic} label="Italic" />
+      |                  ^^^^^^^^^^^^^ This component is created during render
+   98 |                 <ToolbarButton onClick={() => editor.chain().focus().toggleUnderline().run()} isActive={editor.isActive('underline')} Icon={UnderIcon} label="Underline" />
+   99 |
+  100 |                 <div className="w-px h-4 bg-border mx-1" />
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\shared\RichTextEditor.tsx:81:27
+  79 |     }
+  80 |
+> 81 |     const ToolbarButton = ({ onClick, isActive, Icon, label }: any) => (
+     |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 82 |         <button
+     | ^^^^^^^^^^^^^^^
+> 83 |             onClick={onClick}
+     | ^^^^^^^^^^^^^^^
+> 84 |             className={`p-1.5 rounded transition-colors ${isActive ? 'bg-primary/20 text-primary' : 'text-muted-foreground hover:text-foreground hover:bg-white/5'}`}
+     | ^^^^^^^^^^^^^^^
+> 85 |             title={label}
+     | ^^^^^^^^^^^^^^^
+> 86 |             type="button"
+     | ^^^^^^^^^^^^^^^
+> 87 |         >
+     | ^^^^^^^^^^^^^^^
+> 88 |             <Icon size={16} />
+     | ^^^^^^^^^^^^^^^
+> 89 |         </button>
+     | ^^^^^^^^^^^^^^^
+> 90 |     )
+     | ^^^^^^ The component is created during render here
+  91 |
+  92 |     return (
+  93 |         <div className="flex flex-col h-full border border-border rounded bg-card/30 backdrop-blur-sm overflow-hidden focus-within:ring-1 focus-within:ring-primary/50 transition-all">  react-hooks/static-components
+   98:18  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\shared\RichTextEditor.tsx:98:18
+   96 |                 <ToolbarButton onClick={() => editor.chain().focus().toggleBold().run()} isActive={editor.isActive('bold')} Icon={Bold} label="Bold" />
+   97 |                 <ToolbarButton onClick={() => editor.chain().focus().toggleItalic().run()} isActive={editor.isActive('italic')} Icon={Italic} label="Italic" />
+>  98 |                 <ToolbarButton onClick={() => editor.chain().focus().toggleUnderline().run()} isActive={editor.isActive('underline')} Icon={UnderIcon} label="Underline" />
+      |                  ^^^^^^^^^^^^^ This component is created during render
+   99 |
+  100 |                 <div className="w-px h-4 bg-border mx-1" />
+  101 |
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\shared\RichTextEditor.tsx:81:27
+  79 |     }
+  80 |
+> 81 |     const ToolbarButton = ({ onClick, isActive, Icon, label }: any) => (
+     |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 82 |         <button
+     | ^^^^^^^^^^^^^^^
+> 83 |             onClick={onClick}
+     | ^^^^^^^^^^^^^^^
+> 84 |             className={`p-1.5 rounded transition-colors ${isActive ? 'bg-primary/20 text-primary' : 'text-muted-foreground hover:text-foreground hover:bg-white/5'}`}
+     | ^^^^^^^^^^^^^^^
+> 85 |             title={label}
+     | ^^^^^^^^^^^^^^^
+> 86 |             type="button"
+     | ^^^^^^^^^^^^^^^
+> 87 |         >
+     | ^^^^^^^^^^^^^^^
+> 88 |             <Icon size={16} />
+     | ^^^^^^^^^^^^^^^
+> 89 |         </button>
+     | ^^^^^^^^^^^^^^^
+> 90 |     )
+     | ^^^^^^ The component is created during render here
+  91 |
+  92 |     return (
+  93 |         <div className="flex flex-col h-full border border-border rounded bg-card/30 backdrop-blur-sm overflow-hidden focus-within:ring-1 focus-within:ring-primary/50 transition-all">                                                                                                              react-hooks/static-components
+  102:18  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\shared\RichTextEditor.tsx:102:18
+  100 |                 <div className="w-px h-4 bg-border mx-1" />
+  101 |
+> 102 |                 <ToolbarButton onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()} isActive={editor.isActive('heading', { level: 1 })} Icon={Heading1} label="Heading 1" />
+      |                  ^^^^^^^^^^^^^ This component is created during render
+  103 |                 <ToolbarButton onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()} isActive={editor.isActive('heading', { level: 2 })} Icon={Heading2} label="Heading 2" />
+  104 |
+  105 |                 <div className="w-px h-4 bg-border mx-1" />
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\shared\RichTextEditor.tsx:81:27
+  79 |     }
+  80 |
+> 81 |     const ToolbarButton = ({ onClick, isActive, Icon, label }: any) => (
+     |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 82 |         <button
+     | ^^^^^^^^^^^^^^^
+> 83 |             onClick={onClick}
+     | ^^^^^^^^^^^^^^^
+> 84 |             className={`p-1.5 rounded transition-colors ${isActive ? 'bg-primary/20 text-primary' : 'text-muted-foreground hover:text-foreground hover:bg-white/5'}`}
+     | ^^^^^^^^^^^^^^^
+> 85 |             title={label}
+     | ^^^^^^^^^^^^^^^
+> 86 |             type="button"
+     | ^^^^^^^^^^^^^^^
+> 87 |         >
+     | ^^^^^^^^^^^^^^^
+> 88 |             <Icon size={16} />
+     | ^^^^^^^^^^^^^^^
+> 89 |         </button>
+     | ^^^^^^^^^^^^^^^
+> 90 |     )
+     | ^^^^^^ The component is created during render here
+  91 |
+  92 |     return (
+  93 |         <div className="flex flex-col h-full border border-border rounded bg-card/30 backdrop-blur-sm overflow-hidden focus-within:ring-1 focus-within:ring-primary/50 transition-all">                                                                                                                                                   react-hooks/static-components
+  103:18  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\shared\RichTextEditor.tsx:103:18
+  101 |
+  102 |                 <ToolbarButton onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()} isActive={editor.isActive('heading', { level: 1 })} Icon={Heading1} label="Heading 1" />
+> 103 |                 <ToolbarButton onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()} isActive={editor.isActive('heading', { level: 2 })} Icon={Heading2} label="Heading 2" />
+      |                  ^^^^^^^^^^^^^ This component is created during render
+  104 |
+  105 |                 <div className="w-px h-4 bg-border mx-1" />
+  106 |
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\shared\RichTextEditor.tsx:81:27
+  79 |     }
+  80 |
+> 81 |     const ToolbarButton = ({ onClick, isActive, Icon, label }: any) => (
+     |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 82 |         <button
+     | ^^^^^^^^^^^^^^^
+> 83 |             onClick={onClick}
+     | ^^^^^^^^^^^^^^^
+> 84 |             className={`p-1.5 rounded transition-colors ${isActive ? 'bg-primary/20 text-primary' : 'text-muted-foreground hover:text-foreground hover:bg-white/5'}`}
+     | ^^^^^^^^^^^^^^^
+> 85 |             title={label}
+     | ^^^^^^^^^^^^^^^
+> 86 |             type="button"
+     | ^^^^^^^^^^^^^^^
+> 87 |         >
+     | ^^^^^^^^^^^^^^^
+> 88 |             <Icon size={16} />
+     | ^^^^^^^^^^^^^^^
+> 89 |         </button>
+     | ^^^^^^^^^^^^^^^
+> 90 |     )
+     | ^^^^^^ The component is created during render here
+  91 |
+  92 |     return (
+  93 |         <div className="flex flex-col h-full border border-border rounded bg-card/30 backdrop-blur-sm overflow-hidden focus-within:ring-1 focus-within:ring-primary/50 transition-all">                                                                                                                                                                                                               react-hooks/static-components
+  107:18  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\shared\RichTextEditor.tsx:107:18
+  105 |                 <div className="w-px h-4 bg-border mx-1" />
+  106 |
+> 107 |                 <ToolbarButton onClick={() => editor.chain().focus().toggleBulletList().run()} isActive={editor.isActive('bulletList')} Icon={List} label="Bullet List" />
+      |                  ^^^^^^^^^^^^^ This component is created during render
+  108 |                 <ToolbarButton onClick={() => editor.chain().focus().toggleOrderedList().run()} isActive={editor.isActive('orderedList')} Icon={ListOrdered} label="Ordered List" />
+  109 |                 <ToolbarButton onClick={() => editor.chain().focus().toggleBlockquote().run()} isActive={editor.isActive('blockquote')} Icon={Quote} label="Quote" />
+  110 |
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\shared\RichTextEditor.tsx:81:27
+  79 |     }
+  80 |
+> 81 |     const ToolbarButton = ({ onClick, isActive, Icon, label }: any) => (
+     |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 82 |         <button
+     | ^^^^^^^^^^^^^^^
+> 83 |             onClick={onClick}
+     | ^^^^^^^^^^^^^^^
+> 84 |             className={`p-1.5 rounded transition-colors ${isActive ? 'bg-primary/20 text-primary' : 'text-muted-foreground hover:text-foreground hover:bg-white/5'}`}
+     | ^^^^^^^^^^^^^^^
+> 85 |             title={label}
+     | ^^^^^^^^^^^^^^^
+> 86 |             type="button"
+     | ^^^^^^^^^^^^^^^
+> 87 |         >
+     | ^^^^^^^^^^^^^^^
+> 88 |             <Icon size={16} />
+     | ^^^^^^^^^^^^^^^
+> 89 |         </button>
+     | ^^^^^^^^^^^^^^^
+> 90 |     )
+     | ^^^^^^ The component is created during render here
+  91 |
+  92 |     return (
+  93 |         <div className="flex flex-col h-full border border-border rounded bg-card/30 backdrop-blur-sm overflow-hidden focus-within:ring-1 focus-within:ring-primary/50 transition-all">                                                                           react-hooks/static-components
+  108:18  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\shared\RichTextEditor.tsx:108:18
+  106 |
+  107 |                 <ToolbarButton onClick={() => editor.chain().focus().toggleBulletList().run()} isActive={editor.isActive('bulletList')} Icon={List} label="Bullet List" />
+> 108 |                 <ToolbarButton onClick={() => editor.chain().focus().toggleOrderedList().run()} isActive={editor.isActive('orderedList')} Icon={ListOrdered} label="Ordered List" />
+      |                  ^^^^^^^^^^^^^ This component is created during render
+  109 |                 <ToolbarButton onClick={() => editor.chain().focus().toggleBlockquote().run()} isActive={editor.isActive('blockquote')} Icon={Quote} label="Quote" />
+  110 |
+  111 |                 <div className="w-px h-4 bg-border mx-1" />
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\shared\RichTextEditor.tsx:81:27
+  79 |     }
+  80 |
+> 81 |     const ToolbarButton = ({ onClick, isActive, Icon, label }: any) => (
+     |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 82 |         <button
+     | ^^^^^^^^^^^^^^^
+> 83 |             onClick={onClick}
+     | ^^^^^^^^^^^^^^^
+> 84 |             className={`p-1.5 rounded transition-colors ${isActive ? 'bg-primary/20 text-primary' : 'text-muted-foreground hover:text-foreground hover:bg-white/5'}`}
+     | ^^^^^^^^^^^^^^^
+> 85 |             title={label}
+     | ^^^^^^^^^^^^^^^
+> 86 |             type="button"
+     | ^^^^^^^^^^^^^^^
+> 87 |         >
+     | ^^^^^^^^^^^^^^^
+> 88 |             <Icon size={16} />
+     | ^^^^^^^^^^^^^^^
+> 89 |         </button>
+     | ^^^^^^^^^^^^^^^
+> 90 |     )
+     | ^^^^^^ The component is created during render here
+  91 |
+  92 |     return (
+  93 |         <div className="flex flex-col h-full border border-border rounded bg-card/30 backdrop-blur-sm overflow-hidden focus-within:ring-1 focus-within:ring-primary/50 transition-all">                                                                           react-hooks/static-components
+  109:18  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\shared\RichTextEditor.tsx:109:18
+  107 |                 <ToolbarButton onClick={() => editor.chain().focus().toggleBulletList().run()} isActive={editor.isActive('bulletList')} Icon={List} label="Bullet List" />
+  108 |                 <ToolbarButton onClick={() => editor.chain().focus().toggleOrderedList().run()} isActive={editor.isActive('orderedList')} Icon={ListOrdered} label="Ordered List" />
+> 109 |                 <ToolbarButton onClick={() => editor.chain().focus().toggleBlockquote().run()} isActive={editor.isActive('blockquote')} Icon={Quote} label="Quote" />
+      |                  ^^^^^^^^^^^^^ This component is created during render
+  110 |
+  111 |                 <div className="w-px h-4 bg-border mx-1" />
+  112 |
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\shared\RichTextEditor.tsx:81:27
+  79 |     }
+  80 |
+> 81 |     const ToolbarButton = ({ onClick, isActive, Icon, label }: any) => (
+     |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 82 |         <button
+     | ^^^^^^^^^^^^^^^
+> 83 |             onClick={onClick}
+     | ^^^^^^^^^^^^^^^
+> 84 |             className={`p-1.5 rounded transition-colors ${isActive ? 'bg-primary/20 text-primary' : 'text-muted-foreground hover:text-foreground hover:bg-white/5'}`}
+     | ^^^^^^^^^^^^^^^
+> 85 |             title={label}
+     | ^^^^^^^^^^^^^^^
+> 86 |             type="button"
+     | ^^^^^^^^^^^^^^^
+> 87 |         >
+     | ^^^^^^^^^^^^^^^
+> 88 |             <Icon size={16} />
+     | ^^^^^^^^^^^^^^^
+> 89 |         </button>
+     | ^^^^^^^^^^^^^^^
+> 90 |     )
+     | ^^^^^^ The component is created during render here
+  91 |
+  92 |     return (
+  93 |         <div className="flex flex-col h-full border border-border rounded bg-card/30 backdrop-blur-sm overflow-hidden focus-within:ring-1 focus-within:ring-primary/50 transition-all">                                                                           react-hooks/static-components
+  113:18  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\shared\RichTextEditor.tsx:113:18
+  111 |                 <div className="w-px h-4 bg-border mx-1" />
+  112 |
+> 113 |                 <ToolbarButton onClick={() => editor.chain().focus().undo().run()} Icon={Undo} label="Undo" />
+      |                  ^^^^^^^^^^^^^ This component is created during render
+  114 |                 <ToolbarButton onClick={() => editor.chain().focus().redo().run()} Icon={Redo} label="Redo" />
+  115 |
+  116 |                 <div className="flex-1" />
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\shared\RichTextEditor.tsx:81:27
+  79 |     }
+  80 |
+> 81 |     const ToolbarButton = ({ onClick, isActive, Icon, label }: any) => (
+     |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 82 |         <button
+     | ^^^^^^^^^^^^^^^
+> 83 |             onClick={onClick}
+     | ^^^^^^^^^^^^^^^
+> 84 |             className={`p-1.5 rounded transition-colors ${isActive ? 'bg-primary/20 text-primary' : 'text-muted-foreground hover:text-foreground hover:bg-white/5'}`}
+     | ^^^^^^^^^^^^^^^
+> 85 |             title={label}
+     | ^^^^^^^^^^^^^^^
+> 86 |             type="button"
+     | ^^^^^^^^^^^^^^^
+> 87 |         >
+     | ^^^^^^^^^^^^^^^
+> 88 |             <Icon size={16} />
+     | ^^^^^^^^^^^^^^^
+> 89 |         </button>
+     | ^^^^^^^^^^^^^^^
+> 90 |     )
+     | ^^^^^^ The component is created during render here
+  91 |
+  92 |     return (
+  93 |         <div className="flex flex-col h-full border border-border rounded bg-card/30 backdrop-blur-sm overflow-hidden focus-within:ring-1 focus-within:ring-primary/50 transition-all">                                                                                                                                                                                                                                                                                                                                        react-hooks/static-components
+  114:18  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\shared\RichTextEditor.tsx:114:18
+  112 |
+  113 |                 <ToolbarButton onClick={() => editor.chain().focus().undo().run()} Icon={Undo} label="Undo" />
+> 114 |                 <ToolbarButton onClick={() => editor.chain().focus().redo().run()} Icon={Redo} label="Redo" />
+      |                  ^^^^^^^^^^^^^ This component is created during render
+  115 |
+  116 |                 <div className="flex-1" />
+  117 |
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\shared\RichTextEditor.tsx:81:27
+  79 |     }
+  80 |
+> 81 |     const ToolbarButton = ({ onClick, isActive, Icon, label }: any) => (
+     |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 82 |         <button
+     | ^^^^^^^^^^^^^^^
+> 83 |             onClick={onClick}
+     | ^^^^^^^^^^^^^^^
+> 84 |             className={`p-1.5 rounded transition-colors ${isActive ? 'bg-primary/20 text-primary' : 'text-muted-foreground hover:text-foreground hover:bg-white/5'}`}
+     | ^^^^^^^^^^^^^^^
+> 85 |             title={label}
+     | ^^^^^^^^^^^^^^^
+> 86 |             type="button"
+     | ^^^^^^^^^^^^^^^
+> 87 |         >
+     | ^^^^^^^^^^^^^^^
+> 88 |             <Icon size={16} />
+     | ^^^^^^^^^^^^^^^
+> 89 |         </button>
+     | ^^^^^^^^^^^^^^^
+> 90 |     )
+     | ^^^^^^ The component is created during render here
+  91 |
+  92 |     return (
+  93 |         <div className="flex flex-col h-full border border-border rounded bg-card/30 backdrop-blur-sm overflow-hidden focus-within:ring-1 focus-within:ring-primary/50 transition-all">                                                                                                                                                                                                                                                                                                                                                                                                    react-hooks/static-components
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\ui\Modal.tsx
+  19:9  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\components\ui\Modal.tsx:19:9
+  17 |
+  18 |     useEffect(() => {
+> 19 |         setMounted(true)
+     |         ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  20 |         if (isOpen) {
+  21 |             document.body.style.overflow = 'hidden'
+  22 |         } else {  react-hooks/set-state-in-effect
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\lib\i18n.tsx
+  23:13  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\lib\i18n.tsx:23:13
+  21 |         const saved = localStorage.getItem("app-language") as Language;
+  22 |         if (saved && (saved === "en" || saved === "pl")) {
+> 23 |             setLanguageState(saved);
+     |             ^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  24 |         }
+  25 |     }, []);
+  26 |  react-hooks/set-state-in-effect
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\lib\services\PDFExportService.ts
+   22:41  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  149:38  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  175:83  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  208:38  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  244:36  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  266:42  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  295:38  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\skrzy\Desktop\NarcoticDivisionApp\lib\store\reports.ts
+  112:7  warning  'initialReports' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+Ôťľ 179 problems (115 errors, 64 warnings)
+

@@ -20,7 +20,7 @@ export async function createDrugType(name: string) {
     const user = await getServerUser()
     if (!user) return { success: false, error: "Unauthorized" }
 
-    const isAdmin = user.rank?.systemRole === 'ADMIN' || user.rank?.systemRole === 'ROOT'
+    const isAdmin = (user.accessLevel >= 90) || user.isRoot
     if (!isAdmin) return { success: false, error: "Administrative privileges required" }
 
     try {
@@ -40,7 +40,7 @@ export async function deleteDrugType(id: string) {
     const user = await getServerUser()
     if (!user) return { success: false, error: "Unauthorized" }
 
-    const isAdmin = user.rank?.systemRole === 'ADMIN' || user.rank?.systemRole === 'ROOT'
+    const isAdmin = (user.accessLevel >= 90) || user.isRoot
     if (!isAdmin) return { success: false, error: "Administrative privileges required" }
 
     try {

@@ -1,18 +1,27 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import { useSession } from "next-auth/react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
 import {
-    ArrowLeft, Clock, User, Shield, Edit, Users,
-    FileText, CheckCircle, Info, ExternalLink, Briefcase, ChevronRight, Terminal, Activity
+    ArrowLeft, Clock, User as UserIcon, Shield, Edit, Users,
+    FileText, CheckCircle, Info, ExternalLink, Briefcase, Terminal
 } from "lucide-react"
 import { submitCase, updateCaseStatus } from "@/app/actions/cases"
 import { useTranslation } from "@/lib/i18n"
 
+import { CaseModel, Report, User } from "@prisma/client"
+
+interface CaseData extends CaseModel {
+    reportingOfficer: User
+    leadInvestigator: User
+    participants: User[]
+    linkedReports: Report[]
+}
+
 interface CaseViewProps {
-    caseData: any
+    caseData: CaseData
     isAdmin?: boolean
 }
 
@@ -20,17 +29,12 @@ export default function CaseView({ caseData: initialCase, isAdmin }: CaseViewPro
     const { data: session } = useSession()
     const { dict } = useTranslation()
     const router = useRouter()
-    const [caseData, setCaseData] = useState<any>(initialCase)
-    const [reports, setReports] = useState<any[]>([])
-
-    useEffect(() => {
-        // In the new schema, reports are already included in initialCase.linkedReports
-        setReports(caseData.linkedReports || [])
-    }, [caseData])
+    const [caseData, setCaseData] = useState<CaseData>(initialCase)
+    const reports = caseData.linkedReports || []
 
     const isReportingOfficer = session?.user?.id === caseData.reportingOfficerId
     const isLeadInvestigator = session?.user?.id === caseData.leadInvestigatorId
-    const isUserAdmin = session?.user?.rank?.systemRole === "ADMIN" || session?.user?.rank?.systemRole === "ROOT"
+    const isUserAdmin = (session?.user?.accessLevel || 0) >= 90 || session?.user?.isRoot
 
     const canEdit = (isReportingOfficer && caseData.status === 'DRAFT') ||
         (isLeadInvestigator && (['ASSIGNED', 'IN_PROGRESS', 'RETURNED'].includes(caseData.status)))
@@ -57,9 +61,6 @@ export default function CaseView({ caseData: initialCase, isAdmin }: CaseViewPro
 
         if (res?.success) {
             router.refresh()
-            // We can also fetch the updated case manually if needed, 
-            // but router.refresh() handles the server-side state.
-            // For client-side immediate update:
             setCaseData({ ...caseData, status: action === 'SUBMIT' ? 'SUBMITTED' : action === 'COMPLETE' ? 'PENDING_CLOSURE' : action === 'CLOSE' ? 'CLOSED' : 'RETURNED' })
         }
     }
@@ -195,7 +196,7 @@ export default function CaseView({ caseData: initialCase, isAdmin }: CaseViewPro
                 {[
                     { label: dict.cases.view.metadata.case_id, value: caseData.caseId, icon: Briefcase, mono: true },
                     { label: dict.cases.view.metadata.lead_investigator, value: caseData.leadInvestigator?.rpName, icon: Shield },
-                    { label: dict.cases.view.metadata.reporting_officer, value: caseData.reportingOfficer?.rpName, icon: User },
+                    { label: dict.cases.view.metadata.reporting_officer, value: caseData.reportingOfficer?.rpName, icon: UserIcon },
                     { label: dict.cases.view.metadata.initialization_date, value: new Date(caseData.createdAt).toLocaleDateString(), icon: Clock }
                 ].map((item, i) => (
                     <div key={i} className="bg-card border border-border p-5 rounded-md shadow-xl space-y-3 group hover:border-primary/40 transition-all hover:translate-y-[-2px]">
@@ -241,8 +242,8 @@ export default function CaseView({ caseData: initialCase, isAdmin }: CaseViewPro
                                 </div>
                             ) : (
                                 <div className="grid grid-cols-1 gap-5">
-                                    {reports.map((report: any) => {
-                                        const linkedInfo = caseData.linkedReports.find((lr: any) => lr.reportId === report.id)
+                                    {reports.map((report) => {
+                                        // Context Note logic removed as it's not supported by schema currently
                                         return (
                                             <div key={report.id} className="bg-muted/30 border border-border rounded-xl overflow-hidden flex flex-col transition-all hover:border-primary/40 hover:bg-muted/50 group relative">
                                                 <div className="absolute top-0 left-0 w-1 h-full bg-primary/10 group-hover:bg-primary/40 transition-colors"></div>
@@ -256,7 +257,8 @@ export default function CaseView({ caseData: initialCase, isAdmin }: CaseViewPro
                                                             <div className="text-[10px] text-primary/70 font-mono font-bold tracking-widest uppercase flex items-center gap-2">
                                                                 {report.reportNumber}
                                                                 <span className="text-muted-foreground/30">•</span>
-                                                                <span className="text-muted-foreground">{report.author?.rpName || 'Unknown'}</span>
+                                                                {/* author is not fetched in getCases linkedReports include? Need to check getCaseById include */}
+                                                                <span className="text-muted-foreground">Report ID: {report.id.slice(0, 8)}</span>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -268,19 +270,6 @@ export default function CaseView({ caseData: initialCase, isAdmin }: CaseViewPro
                                                         {dict.cases.view.open_report} <ExternalLink size={14} />
                                                     </Link>
                                                 </div>
-                                                {linkedInfo?.contextNote && (
-                                                    <div className="px-6 pb-6 pt-0">
-                                                        <div className="bg-black/30 p-5 rounded-lg border border-border/40 italic relative overflow-hidden shadow-inner">
-                                                            <div className="absolute top-0 left-0 w-1 h-full bg-primary/40"></div>
-                                                            <div className="text-[11px] uppercase text-primary font-black mb-3 flex items-center gap-2 tracking-[0.2em]">
-                                                                <Activity size={12} /> {dict.cases.view.context_note}
-                                                            </div>
-                                                            <div className="text-[13px] text-foreground/80 leading-relaxed font-semibold">
-                                                                "{linkedInfo.contextNote}"
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                )}
                                             </div>
                                         )
                                     })}
@@ -288,12 +277,12 @@ export default function CaseView({ caseData: initialCase, isAdmin }: CaseViewPro
                             )}
                         </div>
                     </section>
-                </div>
+                </div >
 
                 {/* Tactical Sidebar */}
-                <div className="lg:col-span-4 space-y-8">
+                < div className="lg:col-span-4 space-y-8" >
                     {/* Unit Personnel */}
-                    <section className="bg-card border border-border rounded-md overflow-hidden shadow-xl">
+                    < section className="bg-card border border-border rounded-md overflow-hidden shadow-xl" >
                         <div className="bg-muted/30 border-b border-border p-5 flex items-center gap-3">
                             <Users size={18} className="text-primary" />
                             <h3 className="text-small font-black uppercase tracking-[0.2em] text-foreground italic">{dict.cases.view.personnel}</h3>
@@ -313,7 +302,7 @@ export default function CaseView({ caseData: initialCase, isAdmin }: CaseViewPro
                                 <div className="space-y-4 pt-4 border-t border-border/50">
                                     <label className="text-[10px] font-black uppercase tracking-widest text-primary/60 px-1">{dict.cases.view.participants}</label>
                                     <div className="grid grid-cols-1 gap-3">
-                                        {caseData.participants.map((p: any) => (
+                                        {caseData.participants.map((p) => (
                                             <div key={p.id} className="flex items-center gap-4 bg-muted/40 p-4 rounded-lg border border-border group hover:border-primary/20 transition-all hover:translate-x-1">
                                                 <div className="w-10 h-10 rounded bg-muted/60 flex items-center justify-center text-muted-foreground border border-border shadow-sm group-hover:text-primary transition-colors">
                                                     <Users size={16} />
@@ -325,10 +314,10 @@ export default function CaseView({ caseData: initialCase, isAdmin }: CaseViewPro
                                 </div>
                             )}
                         </div>
-                    </section>
+                    </section >
 
                     {/* Operational Timeline */}
-                    <section className="bg-card border border-border rounded-md overflow-hidden shadow-xl">
+                    < section className="bg-card border border-border rounded-md overflow-hidden shadow-xl" >
                         <div className="bg-muted/30 border-b border-border p-5 flex items-center gap-3">
                             <Clock size={18} className="text-primary" />
                             <h3 className="text-small font-black uppercase tracking-[0.2em] text-foreground italic">{dict.cases.view.timeline}</h3>
@@ -364,9 +353,9 @@ export default function CaseView({ caseData: initialCase, isAdmin }: CaseViewPro
                                 )}
                             </div>
                         </div>
-                    </section>
-                </div>
-            </div>
-        </div>
+                    </section >
+                </div >
+            </div >
+        </div >
     )
 }

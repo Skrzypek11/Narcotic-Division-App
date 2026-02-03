@@ -76,7 +76,7 @@ export default function AnnouncementsPage() {
         }
     }
 
-    const isAdmin = session?.user?.rank?.systemRole === "ADMIN" || session?.user?.rank?.systemRole === "ROOT"
+    const isAdmin = (session?.user?.accessLevel || 0) >= 90 || session?.user?.isRoot
 
     return (
         <>

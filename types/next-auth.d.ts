@@ -1,4 +1,4 @@
-import NextAuth, { DefaultSession } from "next-auth"
+import { DefaultSession } from "next-auth"
 
 declare module "next-auth" {
     interface Session {
@@ -8,10 +8,11 @@ declare module "next-auth" {
             rank: {
                 id: string
                 name: string
-                systemRole: string
             }
             isRoot: boolean
-            customSystemRole?: string | null
+            systemRole: string
+            accessLevel: number
+            permissions: string[]
         } & DefaultSession["user"]
     }
 
@@ -21,10 +22,11 @@ declare module "next-auth" {
         rank: {
             id: string
             name: string
-            systemRole: string
         }
         isRoot: boolean
-        customSystemRole?: string | null
+        systemRole: string
+        accessLevel: number
+        permissions: string[]
     }
 }
 
@@ -35,9 +37,10 @@ declare module "next-auth/jwt" {
         rank: {
             id: string
             name: string
-            systemRole: string
         }
         isRoot: boolean
-        customSystemRole?: string | null
+        systemRole: string
+        accessLevel: number
+        permissions: string[]
     }
 }

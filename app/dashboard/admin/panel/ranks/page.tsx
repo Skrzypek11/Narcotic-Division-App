@@ -12,19 +12,24 @@ export default async function RanksPage() {
         redirect("/auth/login")
     }
 
-    if (user.rank.systemRole !== "ROOT" && user.rank.systemRole !== "ADMIN") {
+    if (user.accessLevel < 90 && !user.isRoot) {
         return notFound()
     }
 
-    const ranks = await prisma.rank.findMany({
-        orderBy: { order: "desc" }
-    })
+    const [ranks, systemRoles] = await Promise.all([
+        prisma.rank.findMany({
+            include: { systemRole: true },
+            orderBy: { order: "desc" }
+        }),
+        prisma.systemRole.findMany({ orderBy: { level: 'asc' } })
+    ])
 
     return (
         <RankManagement
             ranks={ranks}
+            systemRoles={systemRoles}
             isRoot={user.isRoot}
-            userRole={user.rank.systemRole}
+            userAccessLevel={user.accessLevel}
         />
     )
 }

@@ -16,7 +16,10 @@ export const authOptions: NextAuthOptions = {
 
                 const user = await prisma.user.findUnique({
                     where: { email: credentials.email },
-                    include: { rank: true }
+                    include: {
+                        rank: { include: { systemRole: true } },
+                        systemRole: true
+                    }
                 })
 
                 if (!user) return null
@@ -25,7 +28,15 @@ export const authOptions: NextAuthOptions = {
 
                 if (!isValid) return null
 
-                const effectiveRole = user.isRoot ? 'ROOT' : (user.customSystemRole || user.rank.systemRole)
+                // Determine effective role
+                // Priority: ROOT boolean > User System Role > Rank Default Role > GUEST
+                const userRole = user.systemRole
+                const rankRole = user.rank.systemRole
+
+                // We map this to a flat structure for the session
+                const effectiveRoleName = user.isRoot ? 'ROOT' : (userRole?.name || rankRole?.name || 'Guest')
+                const effectiveLevel = user.isRoot ? 100 : (userRole?.level ?? rankRole?.level ?? 0)
+                const permissions = user.isRoot ? ['*'] : JSON.parse((userRole?.permissions || rankRole?.permissions || '[]') as string)
 
                 return {
                     id: user.id,
@@ -34,11 +45,12 @@ export const authOptions: NextAuthOptions = {
                     image: user.avatarUrl,
                     badgeNumber: user.badgeNumber,
                     isRoot: user.isRoot,
-                    customSystemRole: user.customSystemRole,
+                    systemRole: effectiveRoleName,
+                    accessLevel: effectiveLevel,
+                    permissions: permissions,
                     rank: {
                         id: user.rank.id,
-                        name: user.rank.name,
-                        systemRole: effectiveRole
+                        name: user.rank.name
                     }
                 }
             }
@@ -55,7 +67,9 @@ export const authOptions: NextAuthOptions = {
                 token.badgeNumber = user.badgeNumber
                 token.rank = user.rank
                 token.isRoot = user.isRoot
-                token.customSystemRole = user.customSystemRole
+                token.systemRole = user.systemRole
+                token.accessLevel = user.accessLevel
+                token.permissions = user.permissions
             }
             return token
         },
@@ -65,7 +79,9 @@ export const authOptions: NextAuthOptions = {
                 session.user.badgeNumber = token.badgeNumber
                 session.user.rank = token.rank
                 session.user.isRoot = token.isRoot ?? false
-                session.user.customSystemRole = token.customSystemRole
+                session.user.systemRole = token.systemRole
+                session.user.accessLevel = token.accessLevel
+                session.user.permissions = token.permissions
             }
             return session
         }

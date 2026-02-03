@@ -1,47 +1,47 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useCallback } from "react"
 import { useSession } from "next-auth/react"
 import { useRouter } from "next/navigation"
-import { Plus, Trash, Edit, FileText, ChevronRight, Save, X, ChevronLeft } from "lucide-react"
+import { Plus, Trash, Edit, FileText, Save, X, ChevronLeft } from "lucide-react"
 import { useTranslation } from "@/lib/i18n"
 import { createPortal } from "react-dom"
 import { getTemplates, createTemplate, updateTemplate, deleteTemplate } from "@/app/actions/templates"
-import { Modal } from "@/components/ui/Modal"
 import RichTextEditor from "@/components/shared/RichTextEditor"
+import { Template } from "@prisma/client"
 
 export default function TemplatesPage() {
     const { data: session } = useSession()
     const { dict } = useTranslation()
     const router = useRouter()
 
-    const [templates, setTemplates] = useState<any[]>([])
-    const [loading, setLoading] = useState(true)
+    const [templates, setTemplates] = useState<Template[]>([])
+    const [_loading, setLoading] = useState(true)
     const [isEditModalOpen, setIsEditModalOpen] = useState(false)
-    const [editingTemplate, setEditingTemplate] = useState<any>(null)
+    const [editingTemplate, setEditingTemplate] = useState<Partial<Template> | null>(null)
 
-    const fetchTemplates = async () => {
+    const fetchTemplates = useCallback(async () => {
         setLoading(true)
         const data = await getTemplates()
         setTemplates(data)
         setLoading(false)
-    }
+    }, [])
 
     useEffect(() => {
         fetchTemplates()
-    }, [])
+    }, [fetchTemplates])
 
     const handleCreate = () => {
         setEditingTemplate({
             name: "",
             description: "",
             content: "<p>New template content...</p>",
-            type: "REPORT"
-        })
+            type: "REPORT" as const
+        } as Partial<Template>)
         setIsEditModalOpen(true)
     }
 
-    const handleEdit = (t: any) => {
+    const handleEdit = (t: Template) => {
         setEditingTemplate({ ...t })
         setIsEditModalOpen(true)
     }
@@ -58,9 +58,10 @@ export default function TemplatesPage() {
         if (!editingTemplate) return
 
         if (editingTemplate.id) {
-            await updateTemplate(editingTemplate.id, editingTemplate)
+            await updateTemplate(editingTemplate.id, editingTemplate as any)
         } else {
-            await createTemplate(editingTemplate)
+            // Safe cast as we know the form sets default
+            await createTemplate(editingTemplate as any)
         }
         setIsEditModalOpen(false)
         fetchTemplates()
@@ -149,7 +150,7 @@ export default function TemplatesPage() {
                         <div className="px-8 py-6 border-b border-white/5 flex items-center justify-between bg-primary/5">
                             <div className="flex items-center gap-3 text-primary">
                                 <Edit size={20} />
-                                <h2 className="text-[12px] font-black uppercase tracking-[.3em]">{editingTemplate.id ? dict.admin.templates.edit : dict.admin.templates.create}</h2>
+                                <h2 className="text-[12px] font-black uppercase tracking-[.3em]">{editingTemplate?.id ? dict.admin.templates.edit : dict.admin.templates.create}</h2>
                             </div>
                             <button type="button" onClick={() => setIsEditModalOpen(false)} className="p-2 hover:bg-white/5 rounded-full transition-colors text-muted-foreground hover:text-white">
                                 <X size={20} />
@@ -162,8 +163,8 @@ export default function TemplatesPage() {
                                     <label className="text-[10px] font-black uppercase tracking-widest text-primary/60">{dict.admin.templates.name}</label>
                                     <input
                                         required
-                                        value={editingTemplate.name}
-                                        onChange={e => setEditingTemplate({ ...editingTemplate, name: e.target.value })}
+                                        value={editingTemplate?.name || ""}
+                                        onChange={e => setEditingTemplate({ ...editingTemplate!, name: e.target.value })}
                                         className="w-full bg-white/[0.03] border border-white/10 rounded px-4 py-3 text-sm font-bold focus:outline-none focus:border-primary/40 transition-colors"
                                         placeholder={dict.admin.templates.name_placeholder}
                                     />
@@ -171,8 +172,8 @@ export default function TemplatesPage() {
                                 <div className="space-y-3">
                                     <label className="text-[10px] font-black uppercase tracking-widest text-primary/60">{dict.admin.templates.context}</label>
                                     <select
-                                        value={editingTemplate.type}
-                                        onChange={e => setEditingTemplate({ ...editingTemplate, type: e.target.value })}
+                                        value={editingTemplate?.type || "REPORT"}
+                                        onChange={e => setEditingTemplate({ ...editingTemplate!, type: e.target.value as "REPORT" | "CASE" | "KOMPENDIUM" })}
                                         className="w-full bg-white/[0.03] border border-white/10 rounded px-4 py-3 text-sm font-bold focus:outline-none focus:border-primary/40 transition-colors text-foreground [&>option]:bg-black"
                                     >
                                         <option value="REPORT">{dict.admin.templates.context_types.report}</option>
@@ -183,8 +184,8 @@ export default function TemplatesPage() {
                                 <div className="space-y-3">
                                     <label className="text-[10px] font-black uppercase tracking-widest text-primary/60">{dict.admin.templates.description}</label>
                                     <input
-                                        value={editingTemplate.description}
-                                        onChange={e => setEditingTemplate({ ...editingTemplate, description: e.target.value })}
+                                        value={editingTemplate?.description || ""}
+                                        onChange={e => setEditingTemplate({ ...editingTemplate!, description: e.target.value })}
                                         className="w-full bg-white/[0.03] border border-white/10 rounded px-4 py-3 text-sm font-medium focus:outline-none focus:border-primary/40 transition-colors"
                                         placeholder={dict.admin.templates.desc_placeholder}
                                     />
@@ -195,8 +196,8 @@ export default function TemplatesPage() {
                                 <label className="text-[10px] font-black uppercase tracking-widest text-primary/60">{dict.admin.templates.content}</label>
                                 <div className="flex-1 border border-white/10 rounded overflow-hidden bg-black/20">
                                     <RichTextEditor
-                                        content={editingTemplate.content}
-                                        onChange={html => setEditingTemplate({ ...editingTemplate, content: html })}
+                                        content={editingTemplate?.content || ""}
+                                        onChange={html => setEditingTemplate({ ...editingTemplate!, content: html })}
                                         minHeight="500px"
                                     />
                                 </div>

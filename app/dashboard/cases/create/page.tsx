@@ -118,7 +118,7 @@ function CreateCaseContent() {
                     initialData={initialCase}
                     onSubmit={handleSubmit}
                     loading={loading}
-                    isAdmin={session?.user?.rank?.systemRole === "ADMIN" || session?.user?.rank?.systemRole === "ROOT"}
+                    isAdmin={(session?.user?.accessLevel || 0) >= 90 || session?.user?.isRoot}
                 />
             </div>
         </div>

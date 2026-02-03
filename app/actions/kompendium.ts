@@ -1,6 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
+import { Prisma } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 import { getServerUser } from "@/lib/auth";
 
@@ -40,7 +41,7 @@ export async function createCompendiumDoc(data: {
     const user = await getServerUser();
     if (!user) return { success: false, error: "Unauthorized" };
 
-    const isAdmin = user.rank?.systemRole === 'ADMIN' || user.rank?.systemRole === 'ROOT';
+    const isAdmin = (user.accessLevel >= 90) || user.isRoot;
     if (!isAdmin) return { success: false, error: "Administrative privileges required" };
 
     try {
@@ -99,11 +100,11 @@ export async function getCategories() {
     }
 }
 
-export async function updateCompendiumDoc(id: string, updates: any) {
+export async function updateCompendiumDoc(id: string, updates: Prisma.CompendiumDocUncheckedUpdateInput) {
     const user = await getServerUser();
     if (!user) return { success: false, error: "Unauthorized" };
 
-    const isAdmin = user.rank?.systemRole === 'ADMIN' || user.rank?.systemRole === 'ROOT';
+    const isAdmin = (user.accessLevel >= 90) || user.isRoot;
     if (!isAdmin) return { success: false, error: "Administrative privileges required" };
 
     try {
@@ -123,7 +124,7 @@ export async function deleteCompendiumDoc(id: string) {
     const user = await getServerUser();
     if (!user) return { success: false, error: "Unauthorized" };
 
-    const isAdmin = user.rank?.systemRole === 'ADMIN' || user.rank?.systemRole === 'ROOT';
+    const isAdmin = (user.accessLevel >= 90) || user.isRoot;
     if (!isAdmin) return { success: false, error: "Administrative privileges required" };
 
     try {

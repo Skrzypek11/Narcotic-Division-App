@@ -74,7 +74,7 @@ function ReviewContent({ params }: { params: Promise<{ id: string }> }) {
     )
 
     // Permission check
-    const isAdmin = session?.user?.rank?.systemRole === "ADMIN" || session?.user?.rank?.systemRole === "ROOT" || session?.user?.rank?.systemRole === "MODERATOR"
+    const isAdmin = (session?.user?.accessLevel || 0) >= 50 || session?.user?.isRoot
     if (!isAdmin) {
         return (
             <div className="p-12 flex flex-col items-center justify-center text-center">

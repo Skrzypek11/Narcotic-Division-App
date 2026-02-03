@@ -1,6 +1,7 @@
 "use server"
 
 import { prisma } from "@/lib/prisma"
+import { Prisma } from "@prisma/client"
 import { revalidatePath } from "next/cache"
 import { getServerUser } from "@/lib/auth"
 
@@ -60,7 +61,7 @@ export async function getReportById(id: string) {
         if (!report) return null
 
         // Security Check: Only author, co-author or admin can see drafts
-        const isAdmin = user.rank?.systemRole === 'ADMIN' || user.rank?.systemRole === 'ROOT'
+        const isAdmin = (user.accessLevel >= 90) || user.isRoot
         if (report.status === 'DRAFT' && !isAdmin) {
             const isAuthor = report.authorId === user.id
             const isCoAuthor = report.coAuthors.some(ca => ca.id === user.id)
@@ -77,9 +78,9 @@ export async function getReportById(id: string) {
 export async function createReport(data: {
     title: string;
     content?: string;
-    mapData?: any;
-    legend?: any;
-    evidence?: any;
+    mapData?: Prisma.InputJsonValue;
+    legend?: Prisma.InputJsonValue;
+    evidence?: Prisma.InputJsonValue;
     confiscationIds?: string[];
 }) {
     const user = await getServerUser()
@@ -113,7 +114,7 @@ export async function createReport(data: {
     }
 }
 
-export async function updateReport(id: string, updates: any) {
+export async function updateReport(id: string, updates: Prisma.ReportUncheckedUpdateInput & { confiscationIds?: string[] }) {
     const user = await getServerUser()
     if (!user) return { success: false, error: "Unauthorized" }
 
@@ -125,7 +126,7 @@ export async function updateReport(id: string, updates: any) {
 
         if (!report) return { success: false, error: "Report not found" }
 
-        const isAdmin = user.rank?.systemRole === 'ADMIN' || user.rank?.systemRole === 'ROOT'
+        const isAdmin = (user.accessLevel >= 90) || user.isRoot
         const isAuthor = report.authorId === user.id
         const isCoAuthor = report.coAuthors.some(ca => ca.id === user.id)
 
@@ -178,7 +179,7 @@ export async function submitReport(id: string) {
 
         if (!report) return { success: false, error: "Report not found" }
 
-        const isAdmin = user.rank?.systemRole === 'ADMIN' || user.rank?.systemRole === 'ROOT'
+        const isAdmin = (user.accessLevel >= 90) || user.isRoot
         const isAuthor = report.authorId === user.id
         const isCoAuthor = report.coAuthors.some(ca => ca.id === user.id)
 
@@ -218,7 +219,7 @@ export async function deleteReport(id: string) {
     const user = await getServerUser()
     if (!user) return { success: false, error: "Unauthorized" }
 
-    const isAdmin = user.rank?.systemRole === 'ADMIN' || user.rank?.systemRole === 'ROOT'
+    const isAdmin = (user.accessLevel >= 90) || user.isRoot
     if (!isAdmin) return { success: false, error: "Administrative privileges required" }
 
     try {
@@ -231,11 +232,11 @@ export async function deleteReport(id: string) {
     }
 }
 
-export async function reviewReport(id: string, action: 'approve' | 'reject', rejectionReason?: string) {
+export async function reviewReport(id: string, action: 'approve' | 'reject') {
     const user = await getServerUser()
     if (!user) return { success: false, error: "Unauthorized" }
 
-    const isAdmin = user.rank?.systemRole === 'ADMIN' || user.rank?.systemRole === 'ROOT' || user.rank?.systemRole === 'MODERATOR'
+    const isAdmin = (user.accessLevel >= 50) || user.isRoot
     if (!isAdmin) return { success: false, error: "Administrative privileges required" }
 
     try {

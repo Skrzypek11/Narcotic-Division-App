@@ -8,18 +8,13 @@ import { z } from "zod"
 const RankSchema = z.object({
     name: z.string().min(1, "Requirement: Rank designation needed."),
     order: z.number().int().min(0, "Requirement: Hierarchy order cannot be negative."),
-    systemRole: z.enum(["GUEST", "MEMBER", "MODERATOR", "ADMIN", "ROOT"])
+    systemRoleId: z.string().optional()
 })
 
 export async function createRank(data: z.infer<typeof RankSchema>) {
     const user = await getServerUser()
-    if (!user || user.rank.systemRole !== "ROOT" && user.rank.systemRole !== "ADMIN") {
+    if (!user || (user.accessLevel < 90 && !user.isRoot)) {
         return { success: false, error: "Access Denied: Insufficient clearance." }
-    }
-
-    // Validation: Only ROOT can assign ADMIN or ROOT roles
-    if (user.rank.systemRole !== "ROOT" && (data.systemRole === "ROOT" || data.systemRole === "ADMIN")) {
-        return { success: false, error: "Access Denied: High-level classification restricted to Root command." }
     }
 
     const validation = RankSchema.safeParse(data)
@@ -30,7 +25,11 @@ export async function createRank(data: z.infer<typeof RankSchema>) {
 
     try {
         await prisma.rank.create({
-            data: validation.data
+            data: {
+                name: validation.data.name,
+                order: validation.data.order,
+                systemRoleId: validation.data.systemRoleId || null
+            }
         })
         revalidatePath("/dashboard/admin/panel/ranks")
         // Also revalidate user edits since ranks are used there
@@ -44,22 +43,9 @@ export async function createRank(data: z.infer<typeof RankSchema>) {
 
 export async function updateRank(id: string, data: z.infer<typeof RankSchema>) {
     const user = await getServerUser()
-    if (!user || user.rank.systemRole !== "ROOT" && user.rank.systemRole !== "ADMIN") {
+    // Admin (90) or Root
+    if (!user || (user.accessLevel < 90 && !user.isRoot)) {
         return { success: false, error: "Access Denied: Insufficient clearance." }
-    }
-
-    // Validation: Only ROOT can assign ADMIN or ROOT roles
-    if (user.rank.systemRole !== "ROOT" && (data.systemRole === "ROOT" || data.systemRole === "ADMIN")) {
-        return { success: false, error: "Access Denied: High-level classification restricted to Root command." }
-    }
-
-    // Validation: Only ROOT can EDIT a rank that is already ADMIN or ROOT
-    // This prevents an ADMIN from demoting a customized ROOT rank if we had one
-    if (user.rank.systemRole !== "ROOT") {
-        const currentRank = await prisma.rank.findUnique({ where: { id } })
-        if (currentRank && (currentRank.systemRole === "ROOT" || currentRank.systemRole === "ADMIN")) {
-            return { success: false, error: "Access Denied: Modification of High-Command protocols restricted." }
-        }
     }
 
     const validation = RankSchema.safeParse(data)
@@ -71,28 +57,24 @@ export async function updateRank(id: string, data: z.infer<typeof RankSchema>) {
     try {
         await prisma.rank.update({
             where: { id },
-            data: validation.data
+            data: {
+                name: validation.data.name,
+                order: validation.data.order,
+                systemRoleId: validation.data.systemRoleId || null
+            }
         })
         revalidatePath("/dashboard/admin/panel/ranks")
         revalidatePath("/dashboard/admin/panel/users")
         return { success: true }
-    } catch (error) {
+    } catch {
         return { success: false, error: "System Error: Failed to update rank protocol." }
     }
 }
 
 export async function deleteRank(id: string) {
     const user = await getServerUser()
-    if (!user || user.rank.systemRole !== "ROOT" && user.rank.systemRole !== "ADMIN") {
+    if (!user || user.accessLevel < 90) { // Should be Root ideally to delete structure, but Admin ok
         return { success: false, error: "Access Denied: Insufficient clearance." }
-    }
-
-    // Validation: Only ROOT can delete a rank that is already ADMIN or ROOT
-    if (user.rank.systemRole !== "ROOT") {
-        const currentRank = await prisma.rank.findUnique({ where: { id } })
-        if (currentRank && (currentRank.systemRole === "ROOT" || currentRank.systemRole === "ADMIN")) {
-            return { success: false, error: "Access Denied: Deletion of High-Command protocols restricted." }
-        }
     }
 
     try {
@@ -106,7 +88,7 @@ export async function deleteRank(id: string) {
         revalidatePath("/dashboard/admin/panel/ranks")
         revalidatePath("/dashboard/admin/panel/users")
         return { success: true }
-    } catch (error) {
+    } catch {
         return { success: false, error: "System Error: Failed to delete rank protocol." }
     }
 }

@@ -41,16 +41,17 @@ export default function Sidebar() {
     // Close sidebar on route change (mobile)
     useEffect(() => {
         setIsMobileOpen(false)
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [pathname])
 
     const links = [
         { name: dict.sidebar.dashboard, href: "/dashboard", icon: LayoutDashboard },
         { name: dict.sidebar.roster, href: "/dashboard/roster", icon: Users },
+        { name: dict.sidebar.confiscations, href: "/dashboard/confiscations", icon: Scale },
         { name: dict.sidebar.reports, href: "/dashboard/reports", icon: FileText },
         { name: dict.sidebar.cases, href: "/dashboard/cases", icon: Briefcase },
         { name: dict.sidebar.announcements, href: "/dashboard/announcements", icon: Bell, badge: unreadCount },
         { name: dict.sidebar.kompendium, href: "/dashboard/kompendium", icon: BookOpen },
-        { name: dict.sidebar.confiscations, href: "/dashboard/confiscations", icon: Scale },
     ]
 
     const adminLinks = [
@@ -143,7 +144,7 @@ export default function Sidebar() {
                     </div>
 
                     {/* Admin Section */}
-                    {(user?.rank?.systemRole === "ADMIN" || user?.rank?.systemRole === "ROOT") && (
+                    {((user?.accessLevel || 0) >= 90 || user?.isRoot) && (
                         <div className="shrink-0 mt-3">
                             <div className="px-3 mb-1 text-[9px] font-black uppercase tracking-[0.2em] text-primary/60">{dict.sidebar.admin}</div>
                             {adminLinks.map((link) => {

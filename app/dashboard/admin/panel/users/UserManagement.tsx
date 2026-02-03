@@ -1,34 +1,44 @@
-"use client"
-
 import { useState } from "react"
 import { createUser, updateOfficerProfile } from "@/app/actions/user"
-import { UserPlus, X, Shield, Activity, Users, Search, Filter, ArrowLeft, Edit, Save, Lock, AlertTriangle } from "lucide-react"
+import { UserPlus, X, Shield, Activity, Users, Edit, Save, Lock } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useTranslation } from "@/lib/i18n"
+import { User, Rank, SystemRole } from "@prisma/client"
+import { Session } from "next-auth"
 
-interface UserManagementProps {
-    users: any[]
-    ranks: any[]
-    currentUser: any // We'll strict type this later if needed, but 'any' avoids conflicts for now
+interface ExtendedUser extends User {
+    rank: (Rank & { systemRole: SystemRole | null }) | null
+    systemRole: SystemRole | null
 }
 
-export default function UserManagement({ users, ranks, currentUser }: UserManagementProps) {
+interface UserManagementProps {
+    users: ExtendedUser[]
+    ranks: Rank[]
+    roles: SystemRole[]
+    currentUser: Session["user"]
+}
+
+export default function UserManagement({ users, ranks, roles, currentUser }: UserManagementProps) {
     const { dict } = useTranslation()
     const [showForm, setShowForm] = useState(false)
     const [loading, setLoading] = useState(false)
     const router = useRouter()
 
     // Edit State
-    const [editingUser, setEditingUser] = useState<any>(null)
+    const [editingUser, setEditingUser] = useState<User | null>(null)
 
     const handleUpdate = async (formData: FormData) => {
         if (!editingUser) return
         setLoading(true)
 
-        const data: any = {}
-        formData.forEach((value, key) => data[key] = value)
+        const data: Partial<User> = {}
+        formData.forEach((value, key) => {
+            // @ts-ignore - FormData keys are strings, but we know they map to User keys
+            data[key as keyof User] = value
+        })
 
         // Handle checkbox explicitly
+        // @ts-ignore - isRoot is boolean, FormData is string/null
         data.isRoot = formData.get('isRoot') === 'on'
 
         const res = await updateOfficerProfile(editingUser.id, data)
@@ -185,7 +195,7 @@ export default function UserManagement({ users, ranks, currentUser }: UserManage
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                     <div className="space-y-2 group">
                                         <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground pl-1">Rank</label>
-                                        <select name="rankId" defaultValue={editingUser.rankId} className="w-full bg-muted/20 border border-border rounded px-4 py-3 text-small font-bold text-foreground focus:outline-none focus:border-primary focus:bg-muted/40 transition-all appearance-none cursor-pointer uppercase tracking-tight">
+                                        <select name="rankId" defaultValue={editingUser.rankId || ""} className="w-full bg-muted/20 border border-border rounded px-4 py-3 text-small font-bold text-foreground focus:outline-none focus:border-primary focus:bg-muted/40 transition-all appearance-none cursor-pointer uppercase tracking-tight">
                                             {ranks.map(r => (
                                                 <option key={r.id} value={r.id}>{r.name}</option>
                                             ))}
@@ -197,11 +207,11 @@ export default function UserManagement({ users, ranks, currentUser }: UserManage
                                     </div>
                                     <div className="space-y-2 group">
                                         <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground pl-1">First Name</label>
-                                        <input name="firstName" defaultValue={editingUser.firstName} className="w-full bg-muted/20 border border-border rounded px-4 py-3 text-small font-bold text-foreground focus:outline-none focus:border-primary focus:bg-muted/40 transition-all" />
+                                        <input name="firstName" defaultValue={editingUser.firstName || ""} className="w-full bg-muted/20 border border-border rounded px-4 py-3 text-small font-bold text-foreground focus:outline-none focus:border-primary focus:bg-muted/40 transition-all" />
                                     </div>
                                     <div className="space-y-2 group">
                                         <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground pl-1">Last Name</label>
-                                        <input name="lastName" defaultValue={editingUser.lastName} className="w-full bg-muted/20 border border-border rounded px-4 py-3 text-small font-bold text-foreground focus:outline-none focus:border-primary focus:bg-muted/40 transition-all" />
+                                        <input name="lastName" defaultValue={editingUser.lastName || ""} className="w-full bg-muted/20 border border-border rounded px-4 py-3 text-small font-bold text-foreground focus:outline-none focus:border-primary focus:bg-muted/40 transition-all" />
                                     </div>
                                     <div className="space-y-2 group">
                                         <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground pl-1">Email</label>
@@ -209,11 +219,11 @@ export default function UserManagement({ users, ranks, currentUser }: UserManage
                                     </div>
                                     <div className="space-y-2 group">
                                         <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground pl-1">Phone</label>
-                                        <input name="phoneNumber" defaultValue={editingUser.phoneNumber} className="w-full bg-muted/20 border border-border rounded px-4 py-3 text-small font-bold text-foreground focus:outline-none focus:border-primary focus:bg-muted/40 transition-all" />
+                                        <input name="phoneNumber" defaultValue={editingUser.phoneNumber || ""} className="w-full bg-muted/20 border border-border rounded px-4 py-3 text-small font-bold text-foreground focus:outline-none focus:border-primary focus:bg-muted/40 transition-all" />
                                     </div>
                                     <div className="space-y-2 group">
                                         <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground pl-1">Unit Assignment</label>
-                                        <input name="unitAssignment" defaultValue={editingUser.unitAssignment} className="w-full bg-muted/20 border border-border rounded px-4 py-3 text-small font-bold text-foreground focus:outline-none focus:border-primary focus:bg-muted/40 transition-all" />
+                                        <input name="unitAssignment" defaultValue={editingUser.unitAssignment || ""} className="w-full bg-muted/20 border border-border rounded px-4 py-3 text-small font-bold text-foreground focus:outline-none focus:border-primary focus:bg-muted/40 transition-all" />
                                     </div>
                                     <div className="space-y-2 group">
                                         <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground pl-1">Status</label>
@@ -225,48 +235,51 @@ export default function UserManagement({ users, ranks, currentUser }: UserManage
                                         </select>
                                     </div>
 
-                                    {/* Permission Overrides - ROOT ONLY */}
-                                    {currentUser?.isRoot && (
+                                    {/* System Rank & Root - ADMIN/ROOT ONLY */}
+                                    {((currentUser?.accessLevel || 0) >= 90 || currentUser?.isRoot) && (
                                         <div className="col-span-full border-t border-dashed border-border pt-6 mt-2">
                                             <div className="flex items-center gap-2 mb-6">
                                                 <Shield size={16} className="text-amber-500" />
-                                                <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-amber-500">Root Override Controls</h3>
+                                                <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-amber-500">Privileged Access Control</h3>
                                             </div>
 
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                                                <div className="space-y-2 group bg-amber-500/5 p-4 rounded border border-amber-500/20">
-                                                    <label className="text-[10px] font-black uppercase tracking-widest text-amber-500/80 pl-1">Root Access</label>
-                                                    <div className="flex items-center gap-3">
-                                                        <input
-                                                            type="checkbox"
-                                                            name="isRoot"
-                                                            defaultChecked={editingUser.isRoot}
-                                                            className="w-5 h-5 accent-amber-500 text-amber-500 rounded focus:ring-amber-500"
-                                                        />
-                                                        <span className="text-xs font-medium text-muted-foreground">Grant Full Root Privileges</span>
-                                                    </div>
-                                                    <p className="text-[9px] text-muted-foreground/60 mt-2">
-                                                        WARNING: Grants full system control. Only for verified command staff.
-                                                    </p>
-                                                </div>
-
                                                 <div className="space-y-2 group bg-blue-500/5 p-4 rounded border border-blue-500/20">
-                                                    <label className="text-[10px] font-black uppercase tracking-widest text-blue-500/80 pl-1">Role Override</label>
+                                                    <label className="text-[10px] font-black uppercase tracking-widest text-blue-500/80 pl-1">System Permissions (Rank)</label>
                                                     <select
-                                                        name="customSystemRole"
-                                                        defaultValue={editingUser.customSystemRole || ""}
+                                                        name="systemRoleId"
+                                                        defaultValue={editingUser.systemRoleId || ""}
                                                         className="w-full bg-card border border-border rounded px-4 py-2 text-small font-bold text-foreground focus:outline-none focus:border-blue-500 transition-all appearance-none cursor-pointer uppercase tracking-tight"
                                                     >
-                                                        <option value="">No Override (Inherit Rank)</option>
-                                                        <option value="GUEST">Guest</option>
-                                                        <option value="MEMBER">Member</option>
-                                                        <option value="ADMIN">Admin</option>
-                                                        <option value="ROOT">Root (Role Only)</option>
+                                                        <option value="">Default (Inherit from Rank)</option>
+                                                        {roles.map((role) => (
+                                                            <option key={role.id} value={role.id}>
+                                                                {role.name} (Lvl {role.level})
+                                                            </option>
+                                                        ))}
                                                     </select>
                                                     <p className="text-[9px] text-muted-foreground/60 mt-2">
                                                         Overrides the system role provided by the rank.
                                                     </p>
                                                 </div>
+
+                                                {currentUser?.isRoot && (
+                                                    <div className="space-y-2 group bg-amber-500/5 p-4 rounded border border-amber-500/20">
+                                                        <label className="text-[10px] font-black uppercase tracking-widest text-amber-500/80 pl-1">Root Access</label>
+                                                        <div className="flex items-center gap-3">
+                                                            <input
+                                                                type="checkbox"
+                                                                name="isRoot"
+                                                                defaultChecked={editingUser.isRoot}
+                                                                className="w-5 h-5 accent-amber-500 text-amber-500 rounded focus:ring-amber-500"
+                                                            />
+                                                            <span className="text-xs font-medium text-muted-foreground">Grant Full Root Privileges</span>
+                                                        </div>
+                                                        <p className="text-[9px] text-muted-foreground/60 mt-2">
+                                                            WARNING: Grants full system control.
+                                                        </p>
+                                                    </div>
+                                                )}
                                             </div>
                                         </div>
                                     )}
@@ -330,25 +343,19 @@ export default function UserManagement({ users, ranks, currentUser }: UserManage
                                         <span className="text-mono-data text-primary px-3 py-1 bg-primary/10 rounded border border-primary/20 text-[11px] font-black tracking-tight">{user.badgeNumber}</span>
                                     </td>
                                     <td className="data-table-td">
-                                        <span className="text-[11px] font-black uppercase tracking-widest text-foreground/80">{user.rank.name}</span>
+                                        <span className="text-[11px] font-black uppercase tracking-widest text-foreground/80">{user.rank?.name || "Unranked"}</span>
                                     </td>
                                     <td className="data-table-td">
                                         <div className="flex flex-col gap-1">
-                                            <span className={`status-badge ${user.rank.systemRole === "ROOT" || user.rank.systemRole === "ADMIN"
+                                            <span className={`status-badge ${user.systemRole?.level >= 90
                                                 ? "status-badge-approved"
                                                 : "status-badge-draft"
                                                 }`}>
-                                                {user.rank.systemRole}
+                                                {user.systemRole?.name || user.rank?.systemRole?.name || "GUEST"}
                                             </span>
-                                            {/* Overrides visualization */}
                                             {user.isRoot && (
                                                 <span className="flex items-center gap-1 text-[9px] font-black text-amber-500 uppercase tracking-tight">
                                                     <Lock size={8} /> ROOT ACCESS
-                                                </span>
-                                            )}
-                                            {user.customSystemRole && !user.isRoot && (
-                                                <span className="flex items-center gap-1 text-[9px] font-bold text-blue-400 uppercase tracking-tight">
-                                                    <AlertTriangle size={8} /> OVERRIDE: {user.customSystemRole}
                                                 </span>
                                             )}
                                         </div>

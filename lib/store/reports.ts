@@ -97,7 +97,7 @@ export interface Report {
         video: VideoEvidence[];
     }
     attachments: Attachment[] // Legacy
-    videos: any[] // DEPRECATED - pointing to evidence.video now
+    videos: unknown[] // DEPRECATED - pointing to evidence.video now
     createdAt: string
     submittedAt?: string
     reviewedAt?: string
@@ -108,8 +108,7 @@ export interface Report {
 
 const STORAGE_KEY = "nd_reports_db"
 
-// Mock seed data
-const initialReports: Report[] = []
+
 
 export const ReportStore = {
     getAll: (): Report[] => {
@@ -123,7 +122,8 @@ export const ReportStore = {
         const reports = ReportStore.getAll()
         const report = reports.find((r) => r.id === id)
         if (report && !report.map) {
-            report.map = { markers: (report as any).markers || [], shapes: [] }
+            // Handle legacy data structure where markers might be at root
+            report.map = { markers: (report as unknown as { markers: Marker[] }).markers || [], shapes: [] }
         }
         return report
     },
@@ -191,7 +191,7 @@ export const ReportStore = {
         const now = new Date().toISOString()
         const current = reports[index]
 
-        let updates: Partial<Report> = {
+        const updates: Partial<Report> = {
             reviewerId,
             reviewedAt: now
         }

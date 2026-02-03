@@ -22,22 +22,7 @@ export default function ProfileView({ profile, isSelf, isAdmin }: ProfileViewPro
         }
     }
 
-    const SectionHeader = ({ title }: { title: string }) => (
-        <div className="flex items-center gap-4 mb-4">
-            <h3 className="text-[11px] font-black uppercase tracking-[.3em] text-primary/60 whitespace-nowrap">{title}</h3>
-            <div className="h-px w-full bg-gradient-to-r from-primary/20 to-transparent" />
-        </div>
-    )
 
-    const InfoItem = ({ label, value, icon: Icon }: any) => (
-        <div className="flex items-center justify-between py-2 border-b border-white/[0.03] last:border-0 group">
-            <div className="flex items-center gap-3">
-                <Icon size={14} className="text-muted-foreground/50 group-hover:text-primary transition-colors" />
-                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{label}</span>
-            </div>
-            <span className="text-[11px] font-black uppercase tracking-tight text-foreground">{value || "---"}</span>
-        </div>
-    )
 
     return (
         <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -143,3 +128,20 @@ export default function ProfileView({ profile, isSelf, isAdmin }: ProfileViewPro
         </div>
     )
 }
+
+const SectionHeader = ({ title }: { title: string }) => (
+    <div className="flex items-center gap-4 mb-4">
+        <h3 className="text-[11px] font-black uppercase tracking-[.3em] text-primary/60 whitespace-nowrap">{title}</h3>
+        <div className="h-px w-full bg-gradient-to-r from-primary/20 to-transparent" />
+    </div>
+)
+
+const InfoItem = ({ label, value, icon: Icon }: { label: string, value: string | undefined | null, icon: React.ElementType }) => (
+    <div className="flex items-center justify-between py-2 border-b border-white/[0.03] last:border-0 group">
+        <div className="flex items-center gap-3">
+            <Icon size={14} className="text-muted-foreground/50 group-hover:text-primary transition-colors" />
+            <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{label}</span>
+        </div>
+        <span className="text-[11px] font-black uppercase tracking-tight text-foreground">{value || "---"}</span>
+    </div>
+)

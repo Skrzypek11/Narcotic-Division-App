@@ -11,8 +11,23 @@ model Rank {
   id         String @id @default(uuid())
   name       String @unique
   order      Int    @default(0)
-  systemRole String @default("GUEST")
+  systemRoleId String?
+  systemRole   SystemRole? @relation("DefaultRankRole", fields: [systemRoleId], references: [id])
   users      User[]
+}
+
+model SystemRole {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  level       Int      @default(0) // 0-100
+  permissions String   @default("[]") // JSON array of permission strings
+  color       String   @default("#ffffff")
+  
+  users       User[]
+  defaultForRanks Rank[] @relation("DefaultRankRole")
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
 
 model User {
@@ -36,8 +51,10 @@ model User {
   rank           Rank      @relation(fields: [rankId], references: [id])
 
   // Permission Overrides
-  customSystemRole String? // If set, overrides rank.systemRole
-  isRoot           Boolean @default(false) // Ultimate power, can assign admins/roots
+  systemRoleId   String?
+  systemRole     SystemRole? @relation(fields: [systemRoleId], references: [id])
+  
+  isRoot         Boolean     @default(false) // Ultimate power, bypassing roles
 
   // Relations for Stats & Process
   authoredReports   Report[]    @relation("ReportAuthor")

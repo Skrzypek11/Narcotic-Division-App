@@ -47,7 +47,7 @@ export async function getUnlinkedConfiscations(search: string) {
             orderBy: { createdAt: 'desc' }
         })
         return data
-    } catch (error) {
+    } catch {
         return []
     }
 }
@@ -95,7 +95,7 @@ export async function deleteConfiscation(id: string) {
     const target = await prisma.confiscation.findUnique({ where: { id } })
     if (!target) return { success: false, error: "Not found" }
 
-    if (user.rank?.systemRole !== 'ADMIN' && user.rank?.systemRole !== 'ROOT' && target.officerId !== user.id) {
+    if ((!user.isRoot && user.accessLevel < 90) && target.officerId !== user.id) {
         return { success: false, error: "Insufficient permissions" }
     }
 

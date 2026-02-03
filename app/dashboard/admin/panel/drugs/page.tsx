@@ -1,28 +1,30 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useCallback } from "react"
 import { useRouter } from "next/navigation"
 import { useTranslation } from "@/lib/i18n"
 import { getDrugTypes, createDrugType, deleteDrugType } from "@/app/actions/registries"
 import { ChevronLeft, Scale, Plus, Trash2, Atom } from "lucide-react"
 
+import { DrugType } from "@prisma/client"
+
 export default function DrugsRegistryPage() {
     const { dict } = useTranslation()
     const router = useRouter()
-    const [drugs, setDrugs] = useState<any[]>([])
+    const [drugs, setDrugs] = useState<DrugType[]>([])
     const [loading, setLoading] = useState(true)
     const [newName, setNewName] = useState("")
     const [submitting, setSubmitting] = useState(false)
 
-    const loadData = async () => {
+    const loadData = useCallback(async () => {
         const data = await getDrugTypes()
         setDrugs(data)
         setLoading(false)
-    }
+    }, [])
 
     useEffect(() => {
         loadData()
-    }, [])
+    }, [loadData])
 
     const handleAdd = async (e: React.FormEvent) => {
         e.preventDefault()

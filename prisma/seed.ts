@@ -13,6 +13,33 @@ const prisma = new PrismaClient({
 async function main() {
     const password = await bcrypt.hash('password123', 10)
 
+    // Create System Roles
+    const roleRoot = await prisma.systemRole.upsert({
+        where: { name: 'ROOT' },
+        update: {},
+        create: { name: 'ROOT', level: 100, color: '#ff0000', permissions: '["*"]' }
+    })
+    const roleAdmin = await prisma.systemRole.upsert({
+        where: { name: 'ADMIN' },
+        update: {},
+        create: { name: 'ADMIN', level: 90, color: '#ffa500', permissions: '["manage_users","manage_ranks","manage_reports"]' }
+    })
+    const roleMod = await prisma.systemRole.upsert({
+        where: { name: 'MODERATOR' },
+        update: {},
+        create: { name: 'MODERATOR', level: 50, color: '#0000ff', permissions: '["review_reports"]' }
+    })
+    const roleMember = await prisma.systemRole.upsert({
+        where: { name: 'MEMBER' },
+        update: {},
+        create: { name: 'MEMBER', level: 10, color: '#00ff00', permissions: '["create_report"]' }
+    })
+    const roleGuest = await prisma.systemRole.upsert({
+        where: { name: 'GUEST' },
+        update: {},
+        create: { name: 'GUEST', level: 0, color: '#808080', permissions: '[]' }
+    })
+
     // Create Ranks
     const rootRank = await prisma.rank.upsert({
         where: { name: 'Root' },
@@ -20,7 +47,7 @@ async function main() {
         create: {
             name: 'Root',
             order: 100,
-            systemRole: 'ROOT'
+            systemRoleId: roleRoot.id
         }
     })
 
@@ -30,7 +57,7 @@ async function main() {
         create: {
             name: 'Chief',
             order: 90,
-            systemRole: 'ADMIN'
+            systemRoleId: roleAdmin.id
         }
     })
 
@@ -40,7 +67,7 @@ async function main() {
         create: {
             name: 'Lieutenant',
             order: 70,
-            systemRole: 'MODERATOR'
+            systemRoleId: roleMod.id
         }
     })
 
@@ -50,7 +77,7 @@ async function main() {
         create: {
             name: 'Officer',
             order: 50,
-            systemRole: 'MEMBER'
+            systemRoleId: roleMember.id
         }
     })
 
@@ -60,7 +87,7 @@ async function main() {
         create: {
             name: 'Recruit',
             order: 10,
-            systemRole: 'GUEST'
+            systemRoleId: roleGuest.id
         }
     })
 

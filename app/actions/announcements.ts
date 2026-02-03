@@ -46,7 +46,7 @@ export async function createAnnouncement(data: {
     const user = await getServerUser();
     if (!user) return { success: false, error: "Unauthorized" };
 
-    const isAdmin = user.rank?.systemRole === 'ADMIN' || user.rank?.systemRole === 'ROOT';
+    const isAdmin = (user.accessLevel >= 90) || user.isRoot;
     if (!isAdmin) return { success: false, error: "Administrative privileges required" };
 
     try {
@@ -99,7 +99,7 @@ export async function getReadReceipts(announcementId: string) {
     const user = await getServerUser();
     if (!user) return [];
 
-    const isAdmin = user.rank?.systemRole === 'ADMIN' || user.rank?.systemRole === 'ROOT';
+    const isAdmin = (user.accessLevel >= 90) || user.isRoot;
     if (!isAdmin) return []; // Only admins can see who read what
 
     try {
@@ -141,7 +141,7 @@ export async function deleteAnnouncement(id: string) {
     const user = await getServerUser();
     if (!user) return { success: false, error: "Unauthorized" };
 
-    const isAdmin = user.rank?.systemRole === 'ADMIN' || user.rank?.systemRole === 'ROOT';
+    const isAdmin = (user.accessLevel >= 90) || user.isRoot;
     if (!isAdmin) return { success: false, error: "Administrative privileges required" };
 
     try {

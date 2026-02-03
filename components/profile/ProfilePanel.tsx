@@ -47,7 +47,7 @@ export default function ProfilePanel() {
 
     if (!isOpen) return null
 
-    const isAdmin = session?.user?.rank?.systemRole === "ADMIN" || session?.user?.rank?.systemRole === "ROOT"
+    const isAdmin = (session?.user?.accessLevel || 0) >= 90 || (session?.user?.isRoot ?? false)
     const isSelf = session?.user?.id === userId
     const canEdit = isSelf || isAdmin
 

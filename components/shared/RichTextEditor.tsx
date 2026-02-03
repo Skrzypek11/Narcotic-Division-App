@@ -78,16 +78,7 @@ export default function RichTextEditor({ content, onChange, editable = true, pla
         return <div className="prose prose-sm dark:prose-invert max-w-none p-4 font-mono leading-relaxed opacity-90" dangerouslySetInnerHTML={{ __html: content }} />
     }
 
-    const ToolbarButton = ({ onClick, isActive, Icon, label }: any) => (
-        <button
-            onClick={onClick}
-            className={`p-1.5 rounded transition-colors ${isActive ? 'bg-primary/20 text-primary' : 'text-muted-foreground hover:text-foreground hover:bg-white/5'}`}
-            title={label}
-            type="button"
-        >
-            <Icon size={16} />
-        </button>
-    )
+
 
     return (
         <div className="flex flex-col h-full border border-border rounded bg-card/30 backdrop-blur-sm overflow-hidden focus-within:ring-1 focus-within:ring-primary/50 transition-all">
@@ -160,3 +151,14 @@ export default function RichTextEditor({ content, onChange, editable = true, pla
         </div>
     )
 }
+
+const ToolbarButton = ({ onClick, isActive, Icon, label }: { onClick: () => void, isActive?: boolean, Icon: React.ElementType, label: string }) => (
+    <button
+        onClick={onClick}
+        className={`p-1.5 rounded transition-colors ${isActive ? 'bg-primary/20 text-primary' : 'text-muted-foreground hover:text-foreground hover:bg-white/5'}`}
+        title={label}
+        type="button"
+    >
+        <Icon size={16} />
+    </button>
+)

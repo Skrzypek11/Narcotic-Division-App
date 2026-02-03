@@ -46,7 +46,7 @@ export default function KompendiumPage() {
         doc.body.toLowerCase().includes(searchQuery.toLowerCase())
     )
 
-    const isAdmin = session?.user?.rank?.systemRole === "ADMIN" || session?.user?.rank?.systemRole === "ROOT"
+    const isAdmin = (session?.user?.accessLevel || 0) >= 90 || session?.user?.isRoot
 
     return (
         <div className="flex h-[calc(100vh-140px)] gap-6 animate-fade-in">

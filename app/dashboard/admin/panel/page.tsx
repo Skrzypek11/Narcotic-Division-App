@@ -7,7 +7,18 @@ import { Scale, FileText, Shield, Monitor, Users } from "lucide-react"
 export default function RegistriesHubPage() {
     const { dict } = useTranslation()
 
-    const links = [
+    interface AdminLink {
+        title: string
+        description: string
+        href: string
+        icon: React.ElementType
+        color: string
+        bg: string
+        border: string
+        disabled?: boolean
+    }
+
+    const links: AdminLink[] = [
         {
             title: dict.admin_panel.hub.users,
             description: dict.admin_panel.hub.users_desc,
@@ -43,7 +54,6 @@ export default function RegistriesHubPage() {
             color: "text-amber-500",
             bg: "bg-amber-500/10",
             border: "border-amber-500/20",
-            disabled: false
         }
     ]
 

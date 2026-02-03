@@ -1,6 +1,7 @@
 "use server"
 
 import { prisma } from "@/lib/prisma"
+import { Prisma } from "@prisma/client"
 import { revalidatePath } from "next/cache"
 import { getServerUser } from "@/lib/auth"
 
@@ -53,7 +54,7 @@ export async function getCaseById(id: string) {
         if (!c) return null
 
         // Security Check
-        const isAdmin = user.rank?.systemRole === 'ADMIN' || user.rank?.systemRole === 'ROOT'
+        const isAdmin = (user.accessLevel >= 90) || user.isRoot
         const isParticipant = c.participants.some(p => p.id === user.id)
         const isLead = c.leadInvestigatorId === user.id
         const isReporting = c.reportingOfficerId === user.id
@@ -107,7 +108,7 @@ export async function submitCase(id: string) {
         const c = await prisma.caseModel.findUnique({ where: { id } })
         if (!c) return { success: false, error: "Case not found" }
 
-        const isAdmin = user.rank?.systemRole === 'ADMIN' || user.rank?.systemRole === 'ROOT'
+        const isAdmin = (user.accessLevel >= 90) || user.isRoot
         if (!isAdmin && c.reportingOfficerId !== user.id) {
             return { success: false, error: "Only the reporting officer can submit this dossier" }
         }
@@ -146,14 +147,14 @@ export async function updateCaseStatus(id: string, status: string, options?: { r
         const c = await prisma.caseModel.findUnique({ where: { id } })
         if (!c) return { success: false, error: "Case not found" }
 
-        const isAdmin = user.rank?.systemRole === 'ADMIN' || user.rank?.systemRole === 'ROOT' || user.rank?.systemRole === 'MODERATOR'
+        const isAdmin = (user.accessLevel >= 50) || user.isRoot
         const isLead = c.leadInvestigatorId === user.id
 
         if (!isAdmin && !isLead) {
             return { success: false, error: "Administrative or Lead Investigator privileges required" }
         }
 
-        const data: any = { status }
+        const data: Prisma.CaseModelUncheckedUpdateInput = { status }
         if (status === 'CLOSED') data.closedAt = new Date()
         if (options?.rejectionReason) data.rejectionReason = options.rejectionReason
 
@@ -184,7 +185,7 @@ export async function updateCase(id: string, data: {
         const c = await prisma.caseModel.findUnique({ where: { id } })
         if (!c) return { success: false, error: "Case not found" }
 
-        const isAdmin = user.rank?.systemRole === 'ADMIN' || user.rank?.systemRole === 'ROOT'
+        const isAdmin = (user.accessLevel >= 90) || user.isRoot
         const isLead = c.leadInvestigatorId === user.id
         const isReporting = c.reportingOfficerId === user.id && c.status === 'DRAFT'
 

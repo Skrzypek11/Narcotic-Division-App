@@ -1,6 +1,7 @@
 "use server"
 
 import { prisma } from "@/lib/prisma"
+import { Prisma } from "@prisma/client"
 import bcrypt from "bcryptjs"
 import { revalidatePath } from "next/cache"
 import { getServerUser } from "@/lib/auth"
@@ -9,8 +10,9 @@ export async function createUser(formData: FormData) {
     const user = await getServerUser()
     if (!user) return { success: false, error: "Unauthorized" }
 
-    const isAdmin = user.rank?.systemRole === 'ADMIN' || user.rank?.systemRole === 'ROOT'
-    const isRoot = user.rank?.systemRole === 'ROOT'
+    // user from getServerUser() already has flattened permissions
+    const isAdmin = (user.accessLevel >= 90) || user.isRoot
+    const isRoot = user.isRoot
     if (!isAdmin) return { success: false, error: "Administrative privileges required" }
 
     const email = formData.get("email") as string
@@ -19,15 +21,21 @@ export async function createUser(formData: FormData) {
     const badgeNumber = formData.get("badgeNumber") as string
     const rankId = formData.get("rankId") as string
     const phoneNumber = formData.get("phoneNumber") as string
+    const systemRoleId = formData.get("systemRoleId") as string
 
     if (!email || !password || !rpName || !rankId) {
         return { success: false, error: "Missing required fields" }
     }
 
-    // Security Check: Prevent ADMIN from assigning ROOT or ADMIN role
+    // Security Check: Prevent ADMIN from assigning ROOT or ADMIN role (Level 90+)
     if (!isRoot) {
-        const targetRank = await prisma.rank.findUnique({ where: { id: rankId } })
-        if (targetRank?.systemRole === 'ROOT' || targetRank?.systemRole === 'ADMIN') {
+        const targetRank = await prisma.rank.findUnique({
+            where: { id: rankId },
+            include: { systemRole: true }
+        })
+
+        // If rank implies high permissions
+        if (targetRank?.systemRole && targetRank.systemRole.level >= 90) {
             return { success: false, error: "Insufficient privileges to assign elevated roles (ROOT/ADMIN)" }
         }
     }
@@ -43,6 +51,7 @@ export async function createUser(formData: FormData) {
                 badgeNumber,
                 rankId,
                 phoneNumber,
+                systemRoleId: systemRoleId || undefined, // If not provided, will be null (guest/default)
                 avatarUrl: `https://ui-avatars.com/api/?name=${rpName}&background=0D8ABC&color=fff`
             }
         })
@@ -54,12 +63,15 @@ export async function createUser(formData: FormData) {
     }
 }
 
-export async function getUsers(): Promise<any[]> {
+export async function getUsers() {
     const user = await getServerUser()
     if (!user) return []
 
     return prisma.user.findMany({
-        include: { rank: true },
+        include: {
+            rank: { include: { systemRole: true } },
+            systemRole: true
+        },
         orderBy: { rank: { order: 'desc' } }
     })
 }
@@ -108,32 +120,49 @@ export async function getOfficerProfile(userId: string) {
     }
 }
 
-export async function updateOfficerProfile(userId: string, data: any) {
+interface ProfileUpdateData {
+    firstName?: string
+    lastName?: string
+    badgeNumber?: string
+    rankId?: string
+    phoneNumber?: string
+    email?: string
+    status?: string
+    unitAssignment?: string
+    notes?: string
+    avatarUrl?: string
+    isRoot?: boolean
+    systemRoleId?: string
+}
+
+export async function updateOfficerProfile(userId: string, data: ProfileUpdateData) {
     const sessionUser = await getServerUser()
     if (!sessionUser) return { success: false, error: "Unauthorized" }
 
-    const isAdmin = sessionUser.rank?.systemRole === 'ADMIN' || sessionUser.rank?.systemRole === 'ROOT'
-    const isRoot = sessionUser.rank?.systemRole === 'ROOT'
+    // Check permissions using the helper/session
+    // We trust sessionUser has the correct flat structure from auth.ts
+    const canManageUsers = sessionUser.isRoot || (sessionUser.permissions && sessionUser.permissions.includes("MANAGE_USERS")) || sessionUser.accessLevel >= 90
+    const isRoot = sessionUser.isRoot
     const isSelf = sessionUser.id === userId
 
-    if (!isAdmin && !isSelf) {
+    if (!canManageUsers && !isSelf) {
         return { success: false, error: "Unauthorized modification attempt" }
     }
 
     try {
-        // Validation: If changing rank, verify permissions
-        if (data.rankId && isAdmin) {
-            // Prevent ADMIN from assigning ROOT role if they are not ROOT themselves
+        // Validation: If changing role, verify permissions
+        if (data.systemRoleId && canManageUsers) {
             if (!isRoot) {
-                const targetRank = await prisma.rank.findUnique({ where: { id: data.rankId } })
-                if (targetRank?.systemRole === 'ROOT' || targetRank?.systemRole === 'ADMIN') {
-                    return { success: false, error: "Insufficient privileges to assign elevated roles (ROOT/ADMIN)" }
+                const targetRole = await prisma.systemRole.findUnique({ where: { id: data.systemRoleId } })
+                if (targetRole && targetRole.level >= sessionUser.accessLevel) {
+                    return { success: false, error: "Cannot assign a role equal to or higher than your own." }
                 }
             }
         }
 
         // If not admin, restrict which fields can be updated
-        const updateData: any = isAdmin ? {
+        // Use UncheckedUpdateInput to allow setting rankId directly
+        const updateData: Prisma.UserUncheckedUpdateInput = canManageUsers ? {
             firstName: data.firstName,
             lastName: data.lastName,
             rpName: `${data.firstName || ''} ${data.lastName || ''}`.trim() || undefined,
@@ -147,7 +176,7 @@ export async function updateOfficerProfile(userId: string, data: any) {
             avatarUrl: data.avatarUrl,
             // Only ROOT can change these sensitive permissions
             isRoot: isRoot ? data.isRoot : undefined,
-            customSystemRole: isRoot ? (data.customSystemRole || null) : undefined,
+            systemRoleId: canManageUsers ? (data.systemRoleId || null) : undefined,
         } : {
             // Limited fields for self-update
             phoneNumber: data.phoneNumber,
