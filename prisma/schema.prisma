@@ -107,6 +107,11 @@ model Report {
   confiscations   Confiscation[]
 }
 
+model ReportSequence {
+  id    String @id @default("default")
+  value Int    @default(0)
+}
+
 model CaseModel {
   id              String    @id @default(uuid())
   caseId          String?
@@ -205,5 +210,3 @@ model DrugType {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
-
-
