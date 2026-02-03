@@ -148,9 +148,10 @@ export default function UserManagement({ users, ranks, roles, currentUser }: Use
                                     required
                                     className="w-full bg-muted/20 border border-border rounded px-4 py-3 text-small font-bold text-foreground focus:outline-none focus:border-primary focus:bg-muted/40 transition-all appearance-none cursor-pointer uppercase tracking-tight"
                                 >
-                                    {ranks.map(r => (
-                                        <option key={r.id} value={r.id} className="bg-card text-foreground">{r.name} [{r.systemRole}]</option>
-                                    ))}
+                                    {ranks.map(r => {
+                                        const role = roles.find(role => role.id === r.systemRoleId)
+                                        return <option key={r.id} value={r.id} className="bg-card text-foreground">{r.name} [{role ? role.name : "No Role"}]</option>
+                                    })}
                                 </select>
                             </div>
                         </div>
@@ -349,7 +350,7 @@ export default function UserManagement({ users, ranks, roles, currentUser }: Use
                                     </td>
                                     <td className="data-table-td">
                                         <div className="flex flex-col gap-1">
-                                            <span className={`status-badge ${user.systemRole?.level >= 90
+                                            <span className={`status-badge ${(user.systemRole?.level || 0) >= 90
                                                 ? "status-badge-approved"
                                                 : "status-badge-draft"
                                                 }`}>
