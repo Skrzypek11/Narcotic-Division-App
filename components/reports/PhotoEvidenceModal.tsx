@@ -328,7 +328,7 @@ export default function PhotoEvidenceModal({
 
                     <div className="pt-4 flex justify-end gap-3 mt-auto">
                         <Button variant="ghost" size="sm" onClick={onClose}>{dict.reports.photo_modal.buttons.cancel}</Button>
-                        <Button variant="primary" size="md" onClick={handleSave} icon={Camera}>{dict.reports.photo_modal.buttons.save}</Button>
+                        <Button variant="default" size="default" onClick={handleSave} icon={Camera}>{dict.reports.photo_modal.buttons.save}</Button>
                     </div>
                 </div>
 

@@ -9,10 +9,11 @@ interface ModalProps {
     onClose: () => void
     title: string
     children: React.ReactNode
+    footer?: React.ReactNode
     size?: "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "5xl" | "full"
 }
 
-export function Modal({ isOpen, onClose, title, children, size = "md" }: ModalProps) {
+export function Modal({ isOpen, onClose, title, children, footer, size = "md" }: ModalProps) {
     const [mounted, setMounted] = useState(false)
 
     useEffect(() => {
@@ -76,6 +77,13 @@ export function Modal({ isOpen, onClose, title, children, size = "md" }: ModalPr
                 <div className="flex-1 overflow-y-auto p-4 sm:p-6 custom-scrollbar">
                     {children}
                 </div>
+
+                {/* Footer */}
+                {footer && (
+                    <div className="flex items-center justify-end p-4 sm:p-6 border-t border-border bg-muted/10">
+                        {footer}
+                    </div>
+                )}
             </div>
         </div>
     )

@@ -102,7 +102,7 @@ export default function MarkerEditModal({ isOpen, onClose, marker, onUpdate, onD
                         Delete Marker
                     </Button>
                     <Button
-                        variant="primary"
+                        variant="default"
                         size="sm"
                         onClick={onClose}
                     >

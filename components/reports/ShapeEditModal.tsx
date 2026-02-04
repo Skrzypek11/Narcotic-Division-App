@@ -104,7 +104,7 @@ export default function ShapeEditModal({ isOpen, onClose, shape, onUpdate, onDel
                         Delete Area
                     </Button>
                     <Button
-                        variant="primary"
+                        variant="default"
                         size="sm"
                         onClick={onClose}
                     >

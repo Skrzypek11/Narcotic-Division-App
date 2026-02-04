@@ -743,6 +743,7 @@ export const pl = {
         cancel: "Anuluj",
         actions: "Akcje",
         confirm: "Potwierdź",
+        confirm_delete: "Potwierdź Usunięcie",
         unknown: "Nieznany",
         no_results: "Brak wyników"
     },
@@ -1244,6 +1245,7 @@ export const pl = {
         subtitle: "Baza Wiedzy i Protokoły Operacyjne",
         library_index: "Indeks Biblioteki",
         all_records: "Wszystkie Wpisy",
+        register_intel: "Rejestruj Dane",
         available_intelligence: "Dostępne Dane",
         entries_found: "Znaleziono",
         delete: "Usuń Protokół",

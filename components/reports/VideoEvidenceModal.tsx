@@ -372,7 +372,7 @@ export default function VideoEvidenceModal({
 
                     <div className="pt-4 flex justify-end gap-3 mt-auto">
                         <Button variant="ghost" size="sm" onClick={onClose}>{dict.reports.video_modal.buttons.cancel}</Button>
-                        <Button variant="primary" size="md" onClick={handleSave} icon={Video}>{dict.reports.video_modal.buttons.register}</Button>
+                        <Button variant="default" size="default" onClick={handleSave} icon={Video}>{dict.reports.video_modal.buttons.register}</Button>
                     </div>
                 </div>
 
